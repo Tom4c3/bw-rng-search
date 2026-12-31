@@ -52,6 +52,7 @@
 <label>表ID<input id="tid" type="number" required min="0" max="65535" value=""></label>
 <label>裏ID<input id="sid" type="number" required min="0" max="65535" value=""></label>
 <label>並列数<select id="threads" aria-describedby="threadsHelp"><option value="4">自動（最大4）</option><option value="1">1</option><option value="2">2</option></select></label></div>
+<p id="sidHelp">色違いの判定には表IDと裏ID（SID）の両方が必要です。裏IDはこのツールでは調べられないため、事前に確認してください。</p>
 <p id="timerHelp">Timer0 が複数あるときは、<code>10F8,10FA</code> のようにカンマで区切るとまとめて検索できます。</p>
 <p id='threadsHelp'>並列数は検索をいくつに分けて同時に進めるかを表します。通常は「自動（最大4）」で使えます。検索中にほかの操作が遅くなったら「2」か「1」に下げてください。</p>
 <div class="row"><button type="button" id="save">名前を付けて保存</button><button type="button" id="forget">設定を削除</button><span id="saved"></span></div>
