@@ -27,8 +27,17 @@
 #chosen{overflow-wrap:anywhere}
 @media(max-width:960px){#natureGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){#natureGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#natureGrid label{padding:5px 2px;font-size:12px;gap:1px}#natureGrid small{font-size:10px}}
+#listPanel{padding:12px 14px;background:#f1f8f6;border:1px solid #c5ded8;border-radius:10px;margin:14px 0 22px}
+#listPanel summary{font-size:16px;font-weight:600;color:#006f68}#listPanel input[type=text]{max-width:100%;width:194px}
+#seedRows tr.hit{background:#fff1bf;font-weight:bold}#seedRows tr.hit td{color:#694800}
+#seedRows td{color:#172f45}#seedRows td:first-child{font-weight:bold}
+#seedRows tr.mark{outline:2px solid #00776f;outline-offset:-2px}
+#listPanel .scroll{max-height:340px}#listRun,.seedLink{color:#006f68;font-weight:bold}
+.seedLink{font:inherit;padding:3px 5px;text-decoration:underline;border:0}
+#listMsg,#periodInfo{color:#00665f;font-weight:600}#many{width:min(100%,500px)}
+#listPanel label{min-width:0}#extras{width:min(100%,500px)}
 </style>
-<header><div><b>BW・BW2　/　DS・DS Lite</b><h1>色違い固定乱数サーチ</h1></div><p>日本語版専用　・　公開版 1.6</p></header>
+<header><div><b>BW・BW2　/　DS・DS Lite</b><h1>色違い固定乱数サーチ</h1></div><p>日本語版専用　・　公開版 1.7</p></header>
 <form id="form"><section><fieldset id="conditions">
 <details open><summary>本体とソフト</summary>
 <div class="row"><label>保存済み<select id="profiles"><option value="">未選択</option></select></label>
@@ -43,7 +52,20 @@
 <label>裏ID<input id="sid" type="number" required min="0" max="65535" value=""></label>
 <label>並列数<select id="threads"><option value="4">自動（最大4）</option><option value="1">1</option><option value="2">2</option></select></label></div>
 <div class="row"><button type="button" id="save">名前を付けて保存</button><button type="button" id="forget">設定を削除</button><span id="saved"></span></div>
-<p>Timer0、VCount、VFrame、GxStat は16進数。初期値は W2 の一例です。</p></details><h2>検索条件</h2><div class="row"><label>ソフト選択日<input required type="date" id="date" min="2000-01-01" max="2099-12-31" value="2026-12-24"></label></div><div class="timePanel"><div class="row"><b>ソフト選択時刻</b><div class="modes" role="group" aria-label="時刻の指定方法"><button type="button" id="allDay">終日</button><button type="button" id="single">時刻を指定</button><button type="button" id="range">範囲を指定</button></div><span id="spanText"></span></div>
+<p>Timer0、VCount、VFrame、GxStat は16進数。初期値は W2 の一例です。</p></details>
+<details id="listPanel"><summary>初期Seedから消費リストを表示</summary>
+<p>上のソフト・表ID・裏IDを使用します。MACアドレスや起動時刻は不要です。</p>
+<div class="row"><label>初期Seed（16進数）<input id="seedInput" type="text" placeholder="0000000000000000" autocomplete="off" spellcheck="false"></label>
+<label>消費の下限<input type="text" inputmode="numeric" id="listLo" value="0" style="width:84px"></label>
+<label>上限<input type="text" inputmode="numeric" id="listHi" value="50" style="width:84px"></label>
+<label>シンクロ<select id="listLead"><option value="-1">なし</option></select></label>
+<button type="button" id="listRun">リスト表示</button></div>
+<div class="row"><label class="inline"><input type="checkbox" id="shinyOnly">色違いのみ</label><button type="button" id="listCsv" disabled>リストをCSV保存</button><span role="status" id="listMsg"></span></div>
+<div class="scroll" id="listView" hidden><table><thead><tr id="listHeader"><th>消費</th><th>色</th><th>最終性格</th><th>シンクロ可</th><th>元の性格</th><th>PID</th><th>H-A-B-C-D-S</th><th>初期Seed</th><th>ROM</th></tr></thead><tbody id="seedRows"></tbody></table></div>
+</details><h2>検索条件</h2><div class="row"><label>日付の指定<select id="period"><option value="one">1日</option><option value="range">期間指定</option><option value="annual">毎年同じ月日</option><option value="many">複数の日付</option></select></label><label><span id="dateLabel">ソフト選択日</span><input required type="date" id="date" min="2000-01-01" max="2099-12-31" value="2026-12-24"></label><label id="endWrap" hidden>終了日<input type="date" id="until" min="2000-01-01" max="2099-12-31"></label>
+<label id="yearWrap" hidden>終了年<input id="yearEnd" type="number" min="2000" max="2099"></label>
+<label id="many" hidden>追加の日付（カンマ区切り）<input id="extras" placeholder="2026-12-25, 2026-12-31"></label><span id="periodInfo"></span></div>
+<div class="timePanel"><div class="row"><b>ソフト選択時刻</b><div class="modes" role="group" aria-label="時刻の指定方法"><button type="button" id="allDay">終日</button><button type="button" id="single">時刻を指定</button><button type="button" id="range">範囲を指定</button></div><span id="spanText"></span></div>
 <div id="timeFields" hidden><div class="timeField" id="fromBox"><label for="from" id="fromLabel">開始</label><button type="button" data-id="from" data-d="-1" aria-label="開始を1秒戻す">−</button><input id="from" type="text" inputmode="numeric" autocomplete="off" aria-describedby="timeHint" value="00:00:00"><button type="button" data-id="from" data-d="1" aria-label="開始を1秒進める">＋</button></div><div class="timeField" id="toBox"><label for="to" id="toLabel">終了</label><button type="button" data-id="to" data-d="-1" aria-label="終了を1秒戻す">−</button><input id="to" type="text" inputmode="numeric" autocomplete="off" aria-describedby="timeHint" value="23:59:59"><button type="button" data-id="to" data-d="1" aria-label="終了を1秒進める">＋</button></div></div>
 <p id="timeHint" hidden>例　051737 → 05:17:37　／　＋ − で1秒ずつ調整</p><p role="alert" id="timeError"></p></div>
 <div class="row"><label>消費の下限<input id="min" type="number" min="0" max="999" value="0" required></label><label>上限<input id="max" type="number" min="0" max="999" value="9" required></label></div>
@@ -63,7 +85,7 @@
 <p>CギアOFF・おもいでリンクなし・ひかるおまもりなし。NPCによる消費は別途調整してください。</p></fieldset>
 <div class="row"><button id="go">検索する</button><button id="stop" type="button" disabled>中止</button><span id="status" role="status"></span></div><div class="bar"><div id="progress" style="width:0"></div></div></section></form>
 <section><div class="row"><h2 id="count">検索結果　0件</h2><select id="order" aria-label="並び順"><option>消費が少ない順</option><option>合計が高い順</option><option>時刻順</option></select><button id="csv" disabled>CSV保存</button></div>
-<div class="scroll"><table><thead><tr><th>選択日</th><th>ソフト選択</th><th>Timer0</th><th>消費</th><th>色</th><th>性格</th><th>H-A-B-C-D-S</th><th>合計</th><th>初期Seed</th><th>PID</th><th>キー入力</th><th>シンクロ可</th><th>元の性格</th><th>ROM</th></tr></thead><tbody id="rows"></tbody></table></div><p id="note">ソフト選択の1秒後に初期Seedが決まる想定です。</p></section>
+<div class="scroll"><table id="rowsTable"><thead><tr><th>選択日</th><th>ソフト選択</th><th>Timer0</th><th>消費</th><th>色</th><th>性格</th><th>H-A-B-C-D-S</th><th>合計</th><th>初期Seed</th><th>PID</th><th>キー入力</th><th>シンクロ可</th><th>元の性格</th><th>ROM</th></tr></thead><tbody id="rows"></tbody></table></div><p id="note">初期Seedを押すと前後の消費を確認できます。生成はソフト選択の1秒後です。</p></section>
 <script id="engine" type="text/plain">
 const buf=new Uint8Array(52), view=new DataView(buf.buffer)
 let bw
@@ -105,14 +127,38 @@ return step(x)
 }
 let tid,sid
 const hex=(x,n)=>x.toString(16).padStart(n,'0').toUpperCase()
+function appendRows(q,s,rows,dateLabel,timeText,timer,keyName){
+let v=iv(Number(step(s)>>32n)).slice(bw?0:2,bw?6:8),sum=v.reduce((a,b)=>a+b)
+if(!q.direct&&(sum<q.sum||v.some((a,i)=>a<q.lo[i]||a>q.hi[i])))return
+let x=start(s)
+for(let i=0;i<q.min;i++)x=step(x)
+for(let j=q.min;j<=q.max;j++){
+let sync=bw?Number(x>>32n)*65535>=32800*2**32:(x>>63n)===1n
+x=step(x)
+if(q.only&&!sync)continue
+let lower=Number(x>>32n)
+if(!q.direct&&((lower^(lower>>>16)^1^tid^sid)&0x7fff)>=8)continue
+let [p,raw]=encounter(x),n=sync&&q.lead>=0?q.lead:raw,z=(p&65535)^(p>>>16)^tid^sid
+if(!q.direct&&(z>=8||q.color==='d'&&z||q.color==='s'&&!z||(q.natures.length&&!q.natures.includes(n))))continue
+rows.push([dateLabel,timeText(),timer,j,z>=8?'—':z?'★':'◆',n,v.join('-'),sum,hex(s,16),hex(p,8),keyName,sync?'○':'−',raw,q.game])
+
+}}
 onmessage=async({data:q})=>{
 try{
 configure(q);tid=+q.tid;sid=+q.sid
+if(q.direct){
+let rows=[]
+appendRows(q,BigInt('0x'+q.seed),rows,'',()=>'', '', '')
+postMessage({rows})
+return
+}
 view.setUint32(24,parseInt(q.mac.slice(8),16))
 view.setUint32(28,parseInt(q.mac.slice(0,8),16)^(parseInt(q.vf,16)<<24)^parseInt(q.gx,16))
-const date=Date.parse(q.date),total=(q.to-q.from+1)*q.timers.length*q.keys.length
+const total=(q.to-q.from+1)*q.timers.length*q.keys.length*q.dates.length
 let done=0
-for(let key of q.keys)for(let timer of q.timers){
+let pending=[],last=0
+for(let day of q.dates)for(let key of q.keys)for(let timer of q.timers){
+let date=Date.parse(day)
 view.setUint16(48,0x2fff^key.mask,true)
 view.setUint16(20,parseInt(timer,16),true)
 for(let k=q.from;k<=q.to;k+=256){
@@ -123,22 +169,13 @@ tasks.push(seed(d.getUTCFullYear()-2000,d.getUTCMonth()+1,d.getUTCDate(),d.getUT
 }
 let seeds=await Promise.all(tasks)
 for(let [idx,s] of seeds.entries()){
-let v=iv(Number(step(s)>>32n)).slice(bw?0:2,bw?6:8),sum=v.reduce((a,b)=>a+b)
-if(sum<q.sum||v.some((a,i)=>a<q.lo[i]||a>q.hi[i]))continue
-let x=start(s)
-for(let i=0;i<q.min;i++)x=step(x)
-for(let j=q.min;j<=q.max;j++){
-let sync=bw?Number(x>>32n)*65535>=32800*2**32:(x>>63n)===1n
-x=step(x)
-if(q.only&&!sync)continue
-let lower=Number(x>>32n)
-if(((lower^(lower>>>16)^1^tid^sid)&0x7fff)>=8)continue
-let [p,raw]=encounter(x),n=sync&&q.lead>=0?q.lead:raw,z=(p&65535)^(p>>>16)^tid^sid
-if(z>=8||q.color==='d'&&z||q.color==='s'&&!z||(q.natures.length&&!q.natures.includes(n)))continue
-rows.push([q.date,new Date((k+idx)*1000).toISOString().slice(11,19),timer,j,z?'★':'◆',n,v.join('-'),sum,hex(s,16),hex(p,8),key.label,sync?'○':'−',raw,q.game])
-}}
+appendRows(q,s,rows,day,()=>new Date((k+idx)*1000).toISOString().slice(11,19),timer,key.label)
+}
 done+=tasks.length
-postMessage({rows,done,total})
+for(let row of rows)pending.push(row)
+if(done===total||done-last>=2048||pending.length>=512){
+postMessage({rows:pending,done,total});last=done;pending=[]
+}
 }}
 }catch(e){postMessage({error:String(e)})}}
 </script><script>
@@ -265,7 +302,37 @@ $('conditions').oninput()
 }
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>bump(b.dataset.id,+b.dataset.d))
 setTimeMode('allDay')
+function datesForSearch(){
+let base=$('date').value,mode=$('period').value,end=$('until').value
+let valid=d=>/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d
+if(!valid(base))return []
+if(mode==='one')return [base]
+if(mode==='many'){
+let all=[base,...$('extras').value.split(/[,、，\s]+/).filter(Boolean)]
+return all.every(valid)?[...new Set(all)].sort():[]
+}
+if(mode==='annual'){
+let y=+$('yearEnd').value,first=+base.slice(0,4)
+if(!Number.isInteger(y)||y<first||y>2099)return []
+return Array.from({length:y-first+1},(_,i)=>(first+i)+base.slice(4)).filter(valid)
+}
+if(!valid(end)||end<base)return []
+let start=Date.parse(base)
+return Array.from({length:1+(Date.parse(end)-start)/86400000},(_,i)=>new Date(start+i*86400000).toISOString().slice(0,10))
+}
+function periodUI(){
+let m=$('period').value
+$('endWrap').hidden=m!=='range';$('until').disabled=m!=='range'
+$('yearWrap').hidden=m!=='annual';$('yearEnd').disabled=m!=='annual'
+$('many').hidden=m!=='many'
+$('dateLabel').textContent=m==='annual'?'初年の対象日':m==='range'?'開始日':'ソフト選択日'
+if(!$('until').value)$('until').value=$('date').value
+if(!$('yearEnd').value)$('yearEnd').value=Math.min(2099,+$('date').value.slice(0,4)+1)
+}
 function estimate(){
+periodUI()
+let days=datesForSearch().length
+$('periodInfo').textContent=days?days+'日分'+($('period').value==='annual'?'（存在する日だけ）':''):'日付を確認してください'
 displayTime()
 let mode=$('keybox').open?$('mode').value:'off'
 $('keysummary').textContent=mode==='off'?'起動時のキー入力なし　（変更）':'キー入力あり　（閉じると入力なし）'
@@ -275,7 +342,7 @@ $('keys').hidden=$('nokeys').hidden=mode==='off'
 
 for(let el of [$('zero'),$('limit'),$('allkeys')])el.disabled=mode!=='mix'
 let [lo,hi]=bounds(),n=keyList().length,secs=1+hi-lo
-$('estimate').textContent='検索対象　'+(Math.max(0,secs||0)*n*timerList().length).toLocaleString()+'通り'
+$('estimate').textContent='検索対象　'+(Math.max(0,secs||0)*n*timerList().length*days).toLocaleString()+'通り'
 }
 $('keys').oninput=()=>{if($('mode').value==='off')$('mode').value='fixed'}
 for(let id of ['allkeys','nokeys'])$(id).onclick=()=>{boxes.forEach(c=>c.checked=id==='allkeys');$('conditions').oninput()}
@@ -285,9 +352,17 @@ $('date').value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOS
 function clearResults(){results=[];$('rows').replaceChildren();$('count').textContent='検索結果　0件';$('csv').disabled=true;$('progress').style.width='0%'}
 function render(){
 let sort=$('order').selectedIndex
-results.sort((a,b)=>a[1].localeCompare(b[1])||a[2].localeCompare(b[2])||a[10].localeCompare(b[10]))
-results.sort((a,b)=>sort===0?a[3]-b[3]||b[7]-a[7]:sort===1?b[7]-a[7]:a[1].localeCompare(b[1]))
+results.sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1])||a[2].localeCompare(b[2])||a[10].localeCompare(b[10]))
+results.sort((a,b)=>sort===0?a[3]-b[3]||b[7]-a[7]:sort===1?b[7]-a[7]:a[0].localeCompare(b[0])||a[1].localeCompare(b[1]))
 $('rows').innerHTML=results.slice(0,500).map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')
+Array.from($('rows').rows).forEach((tr,i)=>{
+let r=results[i],link=document.createElement('button')
+link.type='button';link.className='seedLink';link.textContent=r[8];link.onclick=()=>{
+$('listPanel').open=true;$('seedInput').value=r[8];$('listLo').value=Math.max(0,r[3]-10);$('listHi').value=r[3]+10
+$('listLead').value=$('lead').value;$('shinyOnly').checked=false;listRun(r[3]);$('listPanel').scrollIntoView({block:'start'})
+}
+tr.cells[8].replaceChildren(link)
+})
 $('count').textContent='検索結果　'+results.length+'件'+(results.length>500?'（先頭500件）':'')
 $('csv').disabled=!results.length
 }
@@ -312,13 +387,14 @@ if(timeMessage()){finish(timeMessage());return}
 q.natures=chosenNatures()
 for(let id of ['date','color'])q[id]=$(id).value
 for(let id of ['lo','hi'])q[id]=Array.from('HABCDS',c=>+$(id+c).value)
-Object.assign(q,profileData,{timers:timerList()})
-if(!q.timers.length||q.min>q.max||q.from>q.to||q.lo.some((x,i)=>x>q.hi[i])||q.date==='2099-12-31'&&q.to===86399){finish('Timer0、上下限、時刻を確認してください（2099年末の最終秒は対象外）');return}
+Object.assign(q,profileData,{timers:timerList(),dates:datesForSearch()})
+if(!q.dates.length){finish('日付の形式と終了日を確認してください');return}
+if(!q.timers.length||q.min>q.max||q.from>q.to||q.lo.some((x,i)=>x>q.hi[i])||q.dates.includes('2099-12-31')&&q.to===86399){finish('Timer0、上下限、時刻を確認してください（2099年末の最終秒は対象外）');return}
 $('conditions').disabled=$('go').disabled=true;$('stop').disabled=false;$('status').textContent='検索中…'
 try{
 let url=URL.createObjectURL(new Blob([$('engine').textContent],{type:'text/javascript'}))
 let pool=worker=[],began=performance.now()
-let seconds=q.to-q.from+1,total=seconds*q.timers.length*q.keys.length
+let seconds=q.to-q.from+1,total=seconds*q.timers.length*q.keys.length*q.dates.length
 let size=Math.min(+$('threads').value,navigator.hardwareConcurrency||2,seconds,Math.ceil(total/3000))
 let progress=Array(size).fill(0)
 for(let i=0;i<size;i++){
@@ -327,6 +403,7 @@ w.onerror=e=>{if(worker===pool)finish('計算エラー '+e.message)}
 w.onmessage=({data:d})=>{
 if(worker!==pool)return
 if(d.error){finish('検索失敗 '+d.error);return}
+if(results.length+d.rows.length>100000){finish('10万件を超えたため中止しました。検索済みの一部のみ表示しています。条件を絞ってください');return}
 for(let r of d.rows){r[12]=names[r[12]];r[5]=names[r[5]];results.push(r)}
 progress[i]=d.done
 let done=progress.reduce((a,b)=>a+b),pct=Math.floor(100*done/total),elapsed=(performance.now()-began)/1000
@@ -340,7 +417,62 @@ URL.revokeObjectURL(url)
 }catch(e){finish('起動エラー '+e.message)}
 }
 $('csv').onclick=()=>{
-let data=[Array.from(document.querySelectorAll('th'),x=>x.textContent),...results].map(r=>r.join(',')).join('\r\n')
+let data=[Array.from(document.querySelectorAll('#rowsTable th'),x=>x.textContent),...results].map(r=>r.join(',')).join('\r\n')
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));a.download='BW-'+results[0][0]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
+names.forEach((name,i)=>$('listLead').add(new Option(name,i)))
+let listData=[],selectedAdvance=-1,listWorker=null
+function clearList(){
+listWorker?.terminate();listWorker=null;listData=[];$('seedRows').replaceChildren();$('listView').hidden=true;$('listCsv').disabled=true;$('listMsg').textContent=''
+}
+function displayList(){
+let hits=listData.filter(r=>r[1]!=='—'),data=$('shinyOnly').checked?hits:listData
+$('listMsg').textContent=listData.length+'件中 色違い'+hits.length+'件'
+$('listCsv').disabled=!data.length
+$('listView').hidden=!data.length
+$('seedRows').innerHTML=data.map(r=>'<tr class="'+(r[1]!=='—'?'hit ':'')+(r[0]===selectedAdvance?'mark':'')+'"><td>'+r.join('</td><td>')+'</td></tr>').join('')
+let mark=$('seedRows').querySelector('.mark')
+$('listView').scrollTop=mark?mark.offsetTop-$('listView').clientHeight/2:0
+}
+function listRun(target=-1){
+clearList()
+selectedAdvance=target
+let seed=$('seedInput').value.trim().replace(/^0x/i,'').toUpperCase()
+let err=s=>$('listMsg').textContent=s
+if(!/^[0-9A-F]{1,16}$/.test(seed))return err('初期Seedは16桁以内の16進数です')
+if(!['tid','sid'].every(k=>/^\d+$/.test($(k).value)&&+$(k).value<=65535))return err('表IDと裏IDを入力してください')
+let min=+$('listLo').value,max=+$('listHi').value
+if(!['listLo','listHi'].every(k=>/^\d{1,5}$/.test($(k).value))||max<min||max-min>4999)return err('消費は0〜99999、1回の表示は5000件までです')
+$('seedInput').value=seed.padStart(16,'0')
+let q={direct:true,seed,min,max,game:$('game').value,tid:+$('tid').value,sid:+$('sid').value,lead:+$('listLead').value}
+let url=URL.createObjectURL(new Blob([$('engine').textContent],{type:'text/javascript'}))
+let w=listWorker=new Worker(url);URL.revokeObjectURL(url)
+w.onmessage=({data:d})=>{
+if(listWorker!==w)return
+clearList()
+if(d.error)return err(d.error)
+listData=d.rows.map(r=>[r[3],r[4],names[r[5]],r[11],names[r[12]],r[9],r[6],r[8],r[13]])
+displayList()
+}
+w.onerror=e=>{if(w===listWorker){clearList();err(e.message)}}
+w.postMessage(q)
+}
+$('listRun').onclick=()=>listRun()
+$('listPanel').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type==='text'){e.preventDefault();listRun()}}
+$('listPanel').addEventListener('input',e=>{
+e.stopPropagation()
+if(e.target.id==='shinyOnly'){if(listData.length)displayList()}else clearList()
+})
+for(let id of ['tid','sid','game','profiles'])$(id).addEventListener('input',clearList)
+$('form').addEventListener('reset',clearList)
+$('listCsv').onclick=()=>{
+let rows=listData.filter(r=>!$('shinyOnly').checked||r[1]!=='—')
+let csv=[Array.from($('listHeader').cells,c=>c.textContent),...rows].map(row=>row.join(',')).join('\r\n')
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='BW-'+rows[0][7]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('date').addEventListener('change',()=>{
+if($('period').value==='one'){$('until').value=$('date').value;$('yearEnd').value=Math.min(2099,+$('date').value.slice(0,4)+1)}
+})
+$('until').value='';$('yearEnd').value='';estimate()
+
 </script></html>
