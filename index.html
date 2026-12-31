@@ -37,11 +37,12 @@
 #listMsg,#periodInfo{color:#00665f;font-weight:600}#many{width:min(100%,500px)}
 #listPanel label{min-width:0}#extras{width:min(100%,500px)}
 </style>
-<header><div><b>BW・BW2　/　DS・DS Lite</b><h1>色違い固定乱数サーチ</h1></div><p>日本語版専用　・　公開版 1.7</p></header>
+<header><div><b>BW・BW2　/　DS・DS Lite</b><h1>色違い固定乱数サーチ</h1></div><p>ソフト全7言語対応　・　公開版 1.8</p></header>
 <form id="form"><section><fieldset id="conditions">
 <details open><summary>本体とソフト</summary>
 <div class="row"><label>保存済み<select id="profiles"><option value="">未選択</option></select></label>
 <label>設定名<input id="nick" maxlength="40" value="DS Lite W2"></label>
+<label>ソフトの言語<select id="romLang"><option value="ja">日本語</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="es">Español</option><option value="ko">한국어</option></select></label>
 <label>ソフト<select id="game"><option>W2</option><option>B2</option><option>W</option><option>B</option></select></label>
 <label>Timer0（16進・カンマ区切り）<input id="timers" required value="10F8" placeholder="10F8,10FA"></label>
 <label>VCount<input id="vc" size="4" maxlength="2" required value="82"></label>
@@ -53,7 +54,7 @@
 <label>並列数<select id="threads" aria-describedby="threadsHelp"><option value="4">自動（最大4）</option><option value="1">1</option><option value="2">2</option></select></label></div>
 <p id='threadsHelp'>並列数は、ブラウザで同時に進める検索の数です。通常は「自動（最大4）」でOKです。検索中に端末が重くなる場合は「2」か「1」に下げてください。検索条件は変わりません。</p>
 <div class="row"><button type="button" id="save">名前を付けて保存</button><button type="button" id="forget">設定を削除</button><span id="saved"></span></div>
-<p>Timer0、VCount、VFrame、GxStat は16進数。初期値は W2 の一例です。</p></details>
+<p>ソフトの言語はカートリッジに合わせてください。海外版は実機未検証です。<br>Timer0、VCount、VFrame、GxStat は16進数。初期値は W2 の一例です。</p></details>
 <details id="listPanel"><summary>初期Seedから消費リストを表示</summary>
 <p>上のソフト・表ID・裏IDを使用します。MACアドレスや起動時刻は不要です。</p>
 <div class="row"><label>初期Seed（16進数）<input id="seedInput" type="text" placeholder="0000000000000000" autocomplete="off" spellcheck="false"></label>
@@ -92,9 +93,53 @@ const buf=new Uint8Array(52), view=new DataView(buf.buffer)
 let bw
 function configure(q){
 bw=q.game.length===1
-const base={W:0x02215f30,B:0x02215f10,W2:0x021ff9d0,B2:0x021ff9b0}[q.game]
-const offsets=bw?[base,base+252,base+252,base+328,base+328]:
-[q.game==='W2'?0x0209a8fc:0x0209a8dc,q.game==='W2'?0x02039af5:0x02039ac9,base,base+84,base+84]
+// DS / DS Lite address data: https://github.com/Admiral-Fish/PokeFinder/blob/master/Core/Gen5/Nazos.cpp
+const addresses={
+ en: {
+  B: [0x022160b0],
+  W: [0x022160d0],
+  B2: [0x02200010, 0x0209aee8, 0x02039de9],
+  W2: [0x02200050, 0x0209af28, 0x02039e15]
+ },
+ ja: {
+  B: [0x02215f10],
+  W: [0x02215f30],
+  B2: [0x021ff9b0, 0x0209a8dc, 0x02039ac9],
+  W2: [0x021ff9d0, 0x0209a8fc, 0x02039af5]
+ },
+ de: {
+  B: [0x02215ff0],
+  W: [0x02216010],
+  B2: [0x021fff50, 0x0209ae28, 0x02039d69],
+  W2: [0x021fff70, 0x0209ae48, 0x02039d95]
+ },
+ es: {
+  B: [0x02216070],
+  W: [0x02216070],
+  B2: [0x021fffd0, 0x0209aea8, 0x02039db9],
+  W2: [0x021ffff0, 0x0209aec8, 0x02039de5]
+ },
+ fr: {
+  B: [0x02216030],
+  W: [0x02216050],
+  B2: [0x02200030, 0x0209af08, 0x02039df9],
+  W2: [0x02200050, 0x0209af28, 0x02039e25]
+ },
+ it: {
+  B: [0x02215fb0],
+  W: [0x02215fd0],
+  B2: [0x021fff10, 0x0209ade8, 0x02039d69],
+  W2: [0x021fff50, 0x0209ae28, 0x02039d95]
+ },
+ ko: {
+  B: [0x022167b0],
+  W: [0x022167b0],
+  B2: [0x02200750, 0x0209b60c, 0x0203a4d5],
+  W2: [0x02200770, 0x0209b62c, 0x0203a501]
+ }
+}
+const [base,first,second]=addresses[q.romLang??'ja'][q.game]
+const offsets=bw?[base,base+252,base+252,base+328,base+328]:[first,second,base,base+84,base+84]
 offsets.forEach((v,i)=>view.setUint32(i*4,v,true))
 buf[22]=parseInt(q.vc,16)
 }
@@ -200,7 +245,7 @@ $('ivs').insertAdjacentHTML('beforeend','<span>'+(id==='lo'?'下限':'上限')+'
 for(let c of 'HABCDS')$('ivs').insertAdjacentHTML('beforeend','<input aria-label="'+c+(id==='lo'?'下限':'上限')+'" required type="number" min="0" max="31" id="'+id+c+'" value="'+(id==='lo'?0:31)+'">')
 }
 let worker,results=[]
-const storageKey='bw-profiles-13',fields=['mac','tid','sid','game','timers','vc','vf','gx','nick']
+const storageKey='bw-profiles-13',fields=['romLang','mac','tid','sid','game','timers','vc','vf','gx','nick']
 function profile(){
 let p=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]))
 p.mac=p.mac.replace(/[:-]/g,'').toUpperCase()
@@ -208,7 +253,7 @@ return p
 }
 function timerList(){return Array.from(new Set($('timers').value.toUpperCase().split(/[,、，\s]+/).filter(Boolean).map(s=>s.padStart(4,'0'))))}
 function valid(p){return /^[A-F0-9]{12}$/.test(p.mac)&&[p.tid,p.sid].every(v=>/^\d+$/.test(v)&&+v<=65535)&&[p.vc,p.vf,p.gx].every(v=>/^[a-f0-9]{1,2}$/i.test(v))&&timerList().length&&timerList().every(t=>/^[A-F0-9]{4}$/.test(t))}
-function restore(p){if(p)for(let key of fields)$(key).value=p[key]}
+function restore(p){if(p)for(let key of fields)$(key).value=p[key]??(key==='romLang'?'ja':'')}
 let db={active:'',items:[]}
 function redraw(){
 $('profiles').replaceChildren(new Option('未選択',''))
@@ -231,7 +276,7 @@ if(!key||!confirm(key+' の保存を削除しますか？'))return
 write({active:'',items:db.items.filter(x=>x.nick!==key)})
 $('saved').textContent='削除しました。入力値は維持します'
 }catch(e){$('saved').textContent=e.message}}
-$('game').onchange=()=>{for(let id of ['timers','vc','vf','gx'])$(id).value='';$('nick').value='';$('profiles').value='';$('saved').textContent='切替後の本体設定を入力してください';estimate()}
+$('romLang').onchange=$('game').onchange=()=>{clearResults();clearList();for(let id of ['timers','vc','vf','gx'])$(id).value='';$('nick').value='';$('profiles').value='';$('saved').textContent='切替後の本体設定を入力してください';estimate()}
 names.forEach((n,i)=>$('lead').add(new Option(n,i)))
 const buttons=['A','B','SELECT','START','→','←','↑','↓','R','L','X','Y']
 buttons.forEach((name,i)=>$('keys').insertAdjacentHTML('beforeend','<label class="inline"><input type="checkbox" id="key'+i+'">'+name+'</label>'))
@@ -445,7 +490,7 @@ if(!['tid','sid'].every(k=>/^\d+$/.test($(k).value)&&+$(k).value<=65535))return 
 let min=+$('listLo').value,max=+$('listHi').value
 if(!['listLo','listHi'].every(k=>/^\d{1,5}$/.test($(k).value))||max<min||max-min>4999)return err('消費は0〜99999、1回の表示は5000件までです')
 $('seedInput').value=seed.padStart(16,'0')
-let q={direct:true,seed,min,max,game:$('game').value,tid:+$('tid').value,sid:+$('sid').value,lead:+$('listLead').value}
+let q={direct:true,seed,min,max,romLang:$('romLang').value,game:$('game').value,tid:+$('tid').value,sid:+$('sid').value,lead:+$('listLead').value}
 let url=URL.createObjectURL(new Blob([$('engine').textContent],{type:'text/javascript'}))
 let w=listWorker=new Worker(url);URL.revokeObjectURL(url)
 w.onmessage=({data:d})=>{
