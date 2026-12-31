@@ -1,8 +1,24 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BW / BW2 ｜ 色違い固定乱数</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1230px;padding:28px 4%;background:#eff4f7;color:#172f45;font:14px/1.65 "Yu Gothic UI",sans-serif}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:17px}small,p,summary{color:#50687a}header b{color:#00776f;letter-spacing:2px}section{background:white;border:1px solid #d5e2e8;border-radius:16px;margin:18px 0;padding:20px;box-shadow:0 4px 14px #19364905}button,input,select{border:1px solid #c8d7df;border-radius:7px;background:white;font:inherit;color:inherit;padding:7px 10px}button,summary{cursor:pointer}button:hover{background:#e0f4ef}button:disabled{opacity:.5;cursor:default}#go{background:#006f68;color:white;padding:10px 28px;border:none;font-weight:bold}fieldset{border:0;padding:0;margin:0;min-width:0}label{display:grid;gap:3px;font-size:13px;font-weight:600}input,select{font:15px monospace}input[type=number]{width:82px}input[type=checkbox]{accent-color:#00776f}.row{margin:12px 0}.inline{display:flex;align-items:center}#ivs{display:grid;grid-template-columns:38px repeat(6,1fr);align-items:center;gap:6px;text-align:center;max-width:650px}#ivs input{width:100%;min-width:0;padding:7px 2px;text-align:center}.bar{height:5px;background:#e3eef1;overflow:hidden;border-radius:6px}.bar div{background:#00a491;height:100%}table{border-collapse:collapse;white-space:nowrap;width:100%;font:14px/1.6 Consolas,monospace}td,th{padding:10px 8px;text-align:left;border-bottom:1px solid #e6eff1}th{background:#f2f7f9;font:600 13px sans-serif}td:nth-child(2),td:nth-child(4),td:nth-child(5){font-weight:bold;color:#006f68}tr:hover{background:#eefbf7}.scroll{overflow:auto;max-height:480px}th{position:sticky;top:0}#status{font-weight:bold}#csv{margin-left:auto}details{margin-top:16px}#presets button{font-size:13px;color:#006961} @media(max-width:600px){body{padding:14px}section{padding:12px}#ivs{gap:2px}#ivs input{font-size:13px}}
-#keys{display:flex;flex-wrap:wrap;gap:6px}#keys label{border:1px solid #cadbe1;border-radius:8px;padding:5px 9px;cursor:pointer}#keys label:has(:checked){background:#def6ee;border-color:#008779}#keybox{padding:12px;background:#f3f8fa;border-radius:10px}select{max-width:100%}#keys label:has(:disabled){opacity:.55}[hidden]{display:none!important}#keybox{background:transparent;padding:0;margin:12px 0}#keybox summary{color:#006f68;font-weight:600}#keybox[open]{background:#f3f8fa;padding:10px}#estimate{font-size:13px}#ivs{grid-template-columns:50px repeat(6,1fr)}#ivs span{font-size:12px}#rows td:nth-child(9){user-select:all}label input{max-width:100%}#conditions>details:first-child{margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid #dde7ec}#conditions>details:first-child summary{font-weight:bold;color:#172f45;font-size:16px} .row{align-items:end}.inline{align-self:center} @media(max-width:600px){#ivs{grid-template-columns:40px repeat(6,1fr)}#ivs input{width:100%}h1{font-size:22px}}</style>
-<header><div><b>BW・BW2　/　DS・DS Lite</b><h1>色違い固定乱数サーチ</h1></div><p>日本語版専用　・　公開版 1.4</p></header>
+#keys{display:flex;flex-wrap:wrap;gap:6px}#keys label{border:1px solid #cadbe1;border-radius:8px;padding:5px 9px;cursor:pointer}#keys label:has(:checked){background:#def6ee;border-color:#008779}#keybox{padding:12px;background:#f3f8fa;border-radius:10px}select{max-width:100%}#keys label:has(:disabled){opacity:.55}[hidden]{display:none!important}#keybox{background:transparent;padding:0;margin:12px 0}#keybox summary{color:#006f68;font-weight:600}#keybox[open]{background:#f3f8fa;padding:10px}#estimate{font-size:13px}#ivs{grid-template-columns:50px repeat(6,1fr)}#ivs span{font-size:12px}#rows td:nth-child(9){user-select:all}label input{max-width:100%}#conditions>details:first-child{margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid #dde7ec}#conditions>details:first-child summary{font-weight:bold;color:#172f45;font-size:16px} .row{align-items:end}.inline{align-self:center} @media(max-width:600px){#ivs{grid-template-columns:40px repeat(6,1fr)}#ivs input{width:100%}h1{font-size:22px}}
+.timePanel{margin:12px 0;padding:14px 16px;background:#f3f8fa;border-radius:12px}
+.timePanel .row{margin:0;align-items:center}
+.modes{display:flex;flex-wrap:wrap;gap:5px}
+.modes button{font-weight:600;min-height:40px}
+.modes button[aria-pressed=true]{color:white;background:#006f68;border-color:#006f68}
+#spanText{font-variant-numeric:tabular-nums;color:#3c5968}
+#timeFields{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 6px}
+.timeField{display:flex;align-items:center;gap:6px}
+.timeField button{height:42px;min-width:42px;font:21px sans-serif}
+.timeField input{width:134px;text-align:center;font:600 19px/1.4 Consolas,monospace;letter-spacing:1px}
+.timeField label{min-width:30px}
+#timeHint{font-size:13px}
+#timeError{color:#a02e19;font-weight:bold}
+:focus-visible{outline:3px solid #219a8b;outline-offset:2px}
+@media(max-width:540px){.timePanel{padding:10px}.timeField{gap:4px}.timeField input{width:118px;font-size:17px}.timeField button{min-width:38px}.modes button{padding:6px 9px}}
+</style>
+<header><div><b>BW・BW2　/　DS・DS Lite</b><h1>色違い固定乱数サーチ</h1></div><p>日本語版専用　・　公開版 1.5</p></header>
 <form id="form"><section><fieldset id="conditions">
 <details open><summary>本体とソフト</summary>
 <div class="row"><label>保存済み<select id="profiles"><option value="">未選択</option></select></label>
@@ -17,8 +33,10 @@
 <label>裏ID<input id="sid" type="number" required min="0" max="65535" value=""></label>
 <label>並列数<select id="threads"><option value="4">自動（最大4）</option><option value="1">1</option><option value="2">2</option></select></label></div>
 <div class="row"><button type="button" id="save">名前を付けて保存</button><button type="button" id="forget">設定を削除</button><span id="saved"></span></div>
-<p>Timer0、VCount、VFrame、GxStat は16進数。初期値は W2 の一例です。</p></details><h2>検索条件</h2><div class="row"><label>ソフト選択日<input required type="date" id="date" min="2000-01-01" max="2099-12-31" value="2026-12-24"></label><label>開始時刻<input required type="time" step="1" id="from" value="00:00:00"></label><label>終了<input required type="time" step="1" id="to" value="23:59:59"></label>
-<label>消費の下限<input id="min" type="number" min="0" max="999" value="0" required></label><label>上限<input id="max" type="number" min="0" max="999" value="9" required></label></div>
+<p>Timer0、VCount、VFrame、GxStat は16進数。初期値は W2 の一例です。</p></details><h2>検索条件</h2><div class="row"><label>ソフト選択日<input required type="date" id="date" min="2000-01-01" max="2099-12-31" value="2026-12-24"></label></div><div class="timePanel"><div class="row"><b>ソフト選択時刻</b><div class="modes" role="group" aria-label="時刻の指定方法"><button type="button" id="allDay">終日</button><button type="button" id="single">時刻を指定</button><button type="button" id="range">範囲を指定</button></div><span id="spanText"></span></div>
+<div id="timeFields" hidden><div class="timeField" id="fromBox"><label for="from" id="fromLabel">開始</label><button type="button" data-id="from" data-d="-1" aria-label="開始を1秒戻す">−</button><input id="from" type="text" inputmode="numeric" autocomplete="off" aria-describedby="timeHint" value="00:00:00"><button type="button" data-id="from" data-d="1" aria-label="開始を1秒進める">＋</button></div><div class="timeField" id="toBox"><label for="to" id="toLabel">終了</label><button type="button" data-id="to" data-d="-1" aria-label="終了を1秒戻す">−</button><input id="to" type="text" inputmode="numeric" autocomplete="off" aria-describedby="timeHint" value="23:59:59"><button type="button" data-id="to" data-d="1" aria-label="終了を1秒進める">＋</button></div></div>
+<p id="timeHint" hidden>例　051737 → 05:17:37　／　＋ − で1秒ずつ調整</p><p role="alert" id="timeError"></p></div>
+<div class="row"><label>消費の下限<input id="min" type="number" min="0" max="999" value="0" required></label><label>上限<input id="max" type="number" min="0" max="999" value="9" required></label></div>
 <div class="row"><label>色違い<select id="color"><option value="all">★ / ◆</option><option value="d">◆</option><option value="s">★</option></select></label><label>最終性格<select id="nature"><option value="-1">すべて</option><option value="neutral">無補正のみ</option></select></label><label>個体値合計の下限<input required id="sum" type="number" min="0" max="186" value="0"></label></div>
 <div class="row"><label>先頭のシンクロ<select id="lead"><option value="-1">なし</option></select></label><label class="inline"><input type="checkbox" id="only">シンクロが発動する候補のみ</label></div>
 <p>シンクロ欄の○は、先頭と同じ性格になる候補です。</p>
@@ -167,7 +185,62 @@ else if(m==='fixed'){if(mask)add(mask)}
 else{if($('zero').checked)add(0);for(let b=mask;b;b=(b-1)&mask)add(b)}
 return keys
 }
+let timeMode='allDay'
+function parseTime(value){
+let s=value.normalize('NFKC').trim()
+if(/^\d{1,6}$/.test(s)){
+if(s.length<3)s=s.padStart(2,'0')+'0000'
+else if(s.length<=4)s=s.padStart(4,'0')+'00'
+else s=s.padStart(6,'0')
+s=s.match(/../g).join(':')
+}
+if(!/^\d{1,2}:\d{1,2}(:\d{1,2})?$/.test(s))return NaN
+let [h,m,t=0]=s.split(':').map(Number)
+return h>23||m>59||t>59?NaN:h*3600+m*60+t
+}
+const fmtTime=n=>new Date(n*1000).toISOString().slice(11,19)
+function bounds(){
+if(timeMode==='allDay')return [0,86399]
+let lo=parseTime($('from').value)
+return [lo,timeMode==='single'?lo:parseTime($('to').value)]
+}
+function timeMessage(){
+let [lo,hi]=bounds()
+return !Number.isFinite(lo+hi)?'時刻は 00:00:00 から 23:59:59 の間で入力してください。':hi<lo?'終了を開始と同じか、それより後にしてください。':''
+}
+function displayTime(){
+let [lo,hi]=bounds(),err=timeMessage()
+$('spanText').textContent=err?'':timeMode==='single'?'初期Seed生成 '+fmtTime(lo+1)+(lo===86399?'（翌日）':''):fmtTime(lo)+' 〜 '+fmtTime(hi)
+$('timeError').textContent=err
+}
+function setTimeMode(mode){
+timeMode=mode
+for(let name of ['allDay','single','range'])$(name).setAttribute('aria-pressed',String(mode===name))
+$('timeFields').hidden=$('timeHint').hidden=mode==='allDay'
+$('toBox').hidden=mode!=='range'
+$('fromLabel').textContent=mode==='single'?'時刻':'開始'
+displayTime()
+}
+for(let name of ['allDay','single','range'])$(name).onclick=()=>{
+setTimeMode(name);$('conditions').oninput()
+if(name!=='allDay')$('from').focus()
+}
+for(let id of ['from','to']){
+let el=$(id)
+el.onfocus=()=>el.select()
+el.onblur=()=>{let n=parseTime(el.value);if(Number.isFinite(n))el.value=fmtTime(n);displayTime()}
+el.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();bump(id,e.key==='ArrowUp'?1:-1)}}
+}
+function bump(id,d){
+let x=parseTime($(id).value)
+if(!Number.isFinite(x))return $(id).focus()
+$(id).value=fmtTime(Math.min(86399,Math.max(0,x+d)))
+$('conditions').oninput()
+}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>bump(b.dataset.id,+b.dataset.d))
+setTimeMode('allDay')
 function estimate(){
+displayTime()
 let mode=$('keybox').open?$('mode').value:'off'
 $('keysummary').textContent=mode==='off'?'起動時のキー入力なし　（変更）':'キー入力あり　（閉じると入力なし）'
 $('go').textContent=mode==='off'?'キー入力なしで検索':'指定した条件で検索'
@@ -175,7 +248,7 @@ $('limitbox').hidden=$('zero').parentElement.hidden=$('allkeys').hidden=mode!=='
 $('keys').hidden=$('nokeys').hidden=mode==='off'
 
 for(let el of [$('zero'),$('limit'),$('allkeys')])el.disabled=mode!=='mix'
-let n=keyList().length,secs=1+($('to').valueAsNumber-$('from').valueAsNumber)/1000
+let [lo,hi]=bounds(),n=keyList().length,secs=1+hi-lo
 $('estimate').textContent='検索対象　'+(Math.max(0,secs||0)*n*timerList().length).toLocaleString()+'通り'
 }
 $('keys').oninput=()=>{if($('mode').value==='off')$('mode').value='fixed'}
@@ -208,7 +281,8 @@ if(!valid(profileData)){finish('MAC・表裏ID・Timer0・VCount・VFrame・GxSt
 
 if(!q.keys.length){finish('有効なキーを選んでください。逆方向やリセット操作は使えません');return}
 for(let id of ['min','max','sum','tid','sid'])q[id]=+$ (id).value
-for(let id of ['from','to'])q[id]=$(id).valueAsNumber/1000
+if(timeMessage()){finish(timeMessage());return}
+;[q.from,q.to]=bounds()
 for(let id of ['date','color','nature'])q[id]=$(id).value
 for(let id of ['lo','hi'])q[id]=Array.from('HABCDS',c=>+$(id+c).value)
 Object.assign(q,profileData,{timers:timerList()})
