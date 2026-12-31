@@ -41,8 +41,9 @@
 <details id="guide"><summary>対応ポケモンとNPC対策</summary>
 <p><b>BW・BW2共通</b>　コバルオン、テラキオン、ビリジオン、キュレム、ウルガモス</p>
 <p><b>BW2</b>　レジロック、レジアイス、レジスチル、レジギガス、ユクシー、エムリット、アグノム、ヒードラン、クレセリア、ラティオス（B2）、ラティアス（W2）、バルジーナ（B2）、ウォーグル（W2）</p>
-<p><b>色違いが出ない相手</b>　レシラム（B・W2）、ゼクロム（W・B2）、ビクティニ（BWのリバティガーデン島）は「色違いが出ない固定」を選んでください。</p>
-<p><b>BW2で消費がずれる場所</b>　テラキオンは未対戦のトレーナーに見つかり、相手を歩かせてから倒します。エリアを出ずにテラキオンの前でレポートを書いてください。コバルオンとキュレムは消費が少し進むことがあります。</p>
+<p><b>色違いが出ないポケモン</b>　レシラム（B・W2）、ゼクロム（W・B2）、ビクティニ（BWのリバティガーデン島）は必ず通常色で出現します。「色の条件」で「レシラム・ゼクロム・ビクティニ専用」を選んでください。</p>
+<p><b>動くNPCがいる場所（BW2）</b>　22番道路、13番道路、夢の跡地、シッポウシティでは、NPCが不規則に動くと乱数が進みます。<a href="https://milk4724.hatenablog.com/entry/20231008/00000000" target="_blank" rel="noopener">NPCの位置と動きの止め方を画像で確認する</a></p>
+<p><b>キュレム（BW2）</b>　ジャイアントホールでは、NPCがいなくても時間の経過で乱数が進むことがあります。</p>
 <p><b>BW2での色違い狙いは非推奨</b>　ユクシー（シッポウシティ）は街の人の動きで、ウォーグル・バルジーナ（4番道路）は砂嵐で、消費数が安定しません。</p>
 <p>NPCや天候で進む分は自動で差し引きません。徘徊、もらうポケモン、隠し穴、色違い固定のオノノクスは対象外です。<a href="https://github.com/Tom4c3/bw-rng-search#対応ポケモンとnpc対策" target="_blank" rel="noopener">場所ごとの対策を読む</a></p></details>
 <form id="form"><section><fieldset id="conditions">
@@ -69,7 +70,7 @@
 <div class="row"><label>初期Seed（16進数）<input id="seedInput" type="text" placeholder="0000000000000000" autocomplete="off" spellcheck="false"></label>
 <label>消費の下限<input type="text" inputmode="numeric" id="listLo" value="0" style="width:84px"></label>
 <label>上限<input type="text" inputmode="numeric" id="listHi" value="50" style="width:84px"></label>
-<label class="inline"><input type="checkbox" id="listLocked">色違いが出ない固定</label><label>シンクロを使うポケモンの性格<select id="listLead"><option value="-1">なし</option></select></label>
+<label class="inline"><input type="checkbox" id="listLocked">レシラム・ゼクロム・ビクティニ専用</label><label>シンクロを使うポケモンの性格<select id="listLead"><option value="-1">なし</option></select></label>
 <button type="button" id="listRun">リスト表示</button></div>
 <div class="row"><label class="inline"><input type="checkbox" id="shinyOnly">色違いのみ</label><button type="button" id="listCsv" disabled>リストをCSV保存</button><span role="status" id="listMsg"></span></div>
 <div class="scroll" id="listView" hidden><table><thead><tr id="listHeader"><th>消費</th><th>色</th><th>捕獲時の性格</th><th>シンクロ可</th><th>シンクロなしの性格</th><th>PID</th><th>H-A-B-C-D-S</th><th>初期Seed</th><th>ROM</th></tr></thead><tbody id="seedRows"></tbody></table></div>
@@ -80,7 +81,7 @@
 <div id="timeFields" hidden><div class="timeField" id="fromBox"><label for="from" id="fromLabel">開始</label><button type="button" data-id="from" data-d="-1" aria-label="開始を1秒戻す">−</button><input id="from" type="text" inputmode="numeric" autocomplete="off" aria-describedby="timeHint" value="00:00:00"><button type="button" data-id="from" data-d="1" aria-label="開始を1秒進める">＋</button></div><div class="timeField" id="toBox"><label for="to" id="toLabel">終了</label><button type="button" data-id="to" data-d="-1" aria-label="終了を1秒戻す">−</button><input id="to" type="text" inputmode="numeric" autocomplete="off" aria-describedby="timeHint" value="23:59:59"><button type="button" data-id="to" data-d="1" aria-label="終了を1秒進める">＋</button></div></div>
 <p id="timeHint" hidden>「051737」と入力すると「05:17:37」になります。＋と−で1秒ずつ調整できます。</p><p role="alert" id="timeError"></p></div>
 <div class="row"><label>消費の下限<input id="min" type="number" min="0" max="999" value="0" required></label><label>上限<input id="max" type="number" min="0" max="999" value="9" required></label></div>
-<div class="row"><label>色の条件<select id="color" aria-describedby="colorHelp"><option value="all">色違いのみ（★・◆）</option><option value="d">色違い（◆）</option><option value="s">色違い（★）</option><option value="normal">通常色のみ</option><option value="any">色を問わない</option><option value="locked">色違いが出ない固定</option></select></label><label>個体値合計の下限<input required id="sum" type="number" min="0" max="186" value="0"></label></div>
+<div class="row"><label>色の条件<select id="color" aria-describedby="colorHelp"><option value="all">色違いのみ（★・◆）</option><option value="d">色違い（◆）</option><option value="s">色違い（★）</option><option value="normal">通常色のみ</option><option value="any">色を問わない</option><option value="locked">レシラム・ゼクロム・ビクティニ専用</option></select></label><label>個体値合計の下限<input required id="sum" type="number" min="0" max="186" value="0"></label></div>
 <p id="colorHelp"></p>
 <details id="naturePanel"><summary>捕まえたい性格（複数選択可）　<span id="chosen">指定なし</span></summary>
 <div class="row"><button type="button" id="neutral">無補正5種を選択</button><button type="button" id="anyNature">指定を解除</button><small>「おくびょう」と「ひかえめ」を選ぶと、どちらの性格も検索できます。何も選ばなければ、すべての性格が対象です。</small></div><div><small>「無補正5種を選択」を押すと、きのみの味で混乱しない5種類の性格だけにチェックが入ります。選んだ後もチェックを変更できます。</small></div>
@@ -395,7 +396,9 @@ if(!$('yearEnd').value)$('yearEnd').value=Math.min(2099,+$('date').value.slice(0
 }
 function estimate(){
 let color=$('color').value
-$('colorHelp').textContent=(color==='locked'?'レシラム・ゼクロム・ビクティニ用。色違いにならないように補正した性格値（PID）を表示します。':color==='normal'?'色違いも出る相手から通常色だけを探します。':color==='any'?'通常色と色違いの両方を探します。':'レシラム・ゼクロム・ビクティニは「色違いが出ない固定」を選んでください。')+(['normal','any','locked'].includes(color)?' まずは時刻や個体値を絞ってください。検索結果は最大10万件です。':'')
+const colorTip=color==='locked'?'この3匹は必ず通常色で出現します。専用の計算方法で性格値（PID）を求めます。':color==='normal'?'通常色で捕まえられる時刻と消費数を表示します。':color==='any'?'通常色と色違いの両方を探します。':'レシラム・ゼクロム・ビクティニの色違いは出ません。'
+const specialTip=color==='locked'?'':color==='normal'||color==='any'?' レシラム・ゼクロム・ビクティニには専用の項目を選んでください。':' この3匹の性格や個体値を厳選するには「レシラム・ゼクロム・ビクティニ専用」を選んでください。'
+$('colorHelp').textContent=colorTip+specialTip+(['normal','any','locked'].includes(color)?' 検索結果は最大10万件です。時刻や個体値を絞ってください。':'')
 periodUI()
 let days=datesForSearch().length
 $('periodInfo').textContent=days?days+'日分'+($('period').value==='annual'?'（存在する日だけ）':''):'日付を確認してください'
