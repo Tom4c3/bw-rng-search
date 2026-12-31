@@ -50,7 +50,8 @@
 <div class="row"><label>MACアドレス<input required id="mac" maxlength="17" placeholder="XX:XX:XX:XX:XX:XX" value=""></label>
 <label>表ID<input id="tid" type="number" required min="0" max="65535" value=""></label>
 <label>裏ID<input id="sid" type="number" required min="0" max="65535" value=""></label>
-<label>並列数<select id="threads"><option value="4">自動（最大4）</option><option value="1">1</option><option value="2">2</option></select></label></div>
+<label>並列数<select id="threads" aria-describedby="threadsHelp"><option value="4">自動（最大4）</option><option value="1">1</option><option value="2">2</option></select></label></div>
+<p id='threadsHelp'>並列数は、ブラウザで同時に進める検索の数です。通常は「自動（最大4）」でOKです。検索中に端末が重くなる場合は「2」か「1」に下げてください。検索条件は変わりません。</p>
 <div class="row"><button type="button" id="save">名前を付けて保存</button><button type="button" id="forget">設定を削除</button><span id="saved"></span></div>
 <p>Timer0、VCount、VFrame、GxStat は16進数。初期値は W2 の一例です。</p></details>
 <details id="listPanel"><summary>初期Seedから消費リストを表示</summary>
