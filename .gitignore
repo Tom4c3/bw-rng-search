@@ -1,0 +1,6 @@
+*.csv
+*.log
+*.local.html
+W2_Search*.html
+.DS_Store
+BW_Search*.html

@@ -1,0 +1,252 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BW / BW2 ｜ 色違い固定乱数</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1230px;padding:28px 4%;background:#eff4f7;color:#172f45;font:14px/1.65 "Yu Gothic UI",sans-serif}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:17px}small,p,summary{color:#50687a}header b{color:#00776f;letter-spacing:2px}section{background:white;border:1px solid #d5e2e8;border-radius:16px;margin:18px 0;padding:20px;box-shadow:0 4px 14px #19364905}button,input,select{border:1px solid #c8d7df;border-radius:7px;background:white;font:inherit;color:inherit;padding:7px 10px}button,summary{cursor:pointer}button:hover{background:#e0f4ef}button:disabled{opacity:.5;cursor:default}#go{background:#006f68;color:white;padding:10px 28px;border:none;font-weight:bold}fieldset{border:0;padding:0;margin:0;min-width:0}label{display:grid;gap:3px;font-size:13px;font-weight:600}input,select{font:15px monospace}input[type=number]{width:82px}input[type=checkbox]{accent-color:#00776f}.row{margin:12px 0}.inline{display:flex;align-items:center}#ivs{display:grid;grid-template-columns:38px repeat(6,1fr);align-items:center;gap:6px;text-align:center;max-width:650px}#ivs input{width:100%;min-width:0;padding:7px 2px;text-align:center}.bar{height:5px;background:#e3eef1;overflow:hidden;border-radius:6px}.bar div{background:#00a491;height:100%}table{border-collapse:collapse;white-space:nowrap;width:100%;font:14px/1.6 Consolas,monospace}td,th{padding:10px 8px;text-align:left;border-bottom:1px solid #e6eff1}th{background:#f2f7f9;font:600 13px sans-serif}td:nth-child(2),td:nth-child(4),td:nth-child(5){font-weight:bold;color:#006f68}tr:hover{background:#eefbf7}.scroll{overflow:auto;max-height:480px}th{position:sticky;top:0}#status{font-weight:bold}#csv{margin-left:auto}details{margin-top:16px}#presets button{font-size:13px;color:#006961} @media(max-width:600px){body{padding:14px}section{padding:12px}#ivs{gap:2px}#ivs input{font-size:13px}}
+#keys{display:flex;flex-wrap:wrap;gap:6px}#keys label{border:1px solid #cadbe1;border-radius:8px;padding:5px 9px;cursor:pointer}#keys label:has(:checked){background:#def6ee;border-color:#008779}#keybox{padding:12px;background:#f3f8fa;border-radius:10px}select{max-width:100%}#keys label:has(:disabled){opacity:.55}</style>
+<header><div><b>◆ BW + BW2　/　DS・DS LITE</b><h1>色違い固定乱数サーチ</h1></div><p>日本語版専用　・　公開版 1.3</p></header>
+<form id="form"><section><fieldset id="conditions">
+<h2>検索条件</h2><div id="presets" class="row"><button type="button" id="eve">例 12/24　消費0</button><button type="button" id="xmas">例 12/25　消費9</button><button type="button" id="day">終日　消費0〜9</button></div>
+<div class="row"><label>ソフト選択日<input required type="date" id="date" min="2000-01-01" max="2099-12-31" value="2026-12-24"></label><label>選択時刻の開始<input required type="time" step="1" id="from" value="00:00:00"></label><label>終了<input required type="time" step="1" id="to" value="23:59:59"></label>
+<label>消費の下限<input id="min" type="number" min="0" max="999" value="0" required></label><label>上限<input id="max" type="number" min="0" max="999" value="9" required></label></div>
+<div class="row"><label>色違い<select id="color"><option value="all">★ / ◆</option><option value="d">◆</option><option value="s">★</option></select></label><label>最終性格<select id="nature"><option value="-1">すべて</option><option value="neutral">無補正のみ</option></select></label><label>合計下限<input required id="sum" type="number" min="0" max="186" value="0"></label></div>
+<div id="keybox">
+<div class="row"><label>起動時のキー入力<select id="mode"><option value="off">入力なし</option><option value="fixed">選択したキーを同時押し</option><option value="mix">選択したキーから組み合わせる</option></select></label>
+<label id="limitbox">同時押し上限<select id="limit"><option>1</option><option>2</option><option>3</option></select></label><label class="inline"><input type="checkbox" id="zero" checked>入力なしも含める</label>
+<button type="button" id="allkeys">全選択</button><button type="button" id="nokeys">選択解除</button></div>
+<div id="keys"></div><p id="estimate"></p></div>
+<div class="row"><label>先頭のシンクロ要員<select id="lead"><option value="-1">なし</option></select></label><label class="inline"><input type="checkbox" id="only">シンクロが発動する候補のみ</label></div>
+<p>「最終性格」はシンクロ適用後の絞り込みです。先頭なしでも、○の行はシンクロで性格を変更できます。</p>
+<div id="ivs"><span>個体値</span><b>H</b><b>A</b><b>B</b><b>C</b><b>D</b><b>S</b></div>
+<details open><summary>本体・ROM設定　｜　日本語版 DS / DS Lite</summary>
+<div class="row"><label>保存済み<select id="profiles"><option value="">未選択</option></select></label>
+<label>設定名<input id="nick" maxlength="40" value="DS Lite W2"></label>
+<label>ソフト<select id="game"><option>W2</option><option>B2</option><option>W</option><option>B</option></select></label>
+<label>Timer0（16進・カンマ区切り）<input id="timers" required value="10F8" placeholder="10F8,10FA"></label>
+<label>VCount<input id="vc" size="4" maxlength="2" required value="82"></label>
+<label>VFrame<input id="vf" size="4" maxlength="2" required value="06"></label>
+<label>GxStat<input id="gx" size="4" maxlength="2" required value="06"></label></div>
+<div class="row"><label>MACアドレス<input required id="mac" maxlength="17" placeholder="XX:XX:XX:XX:XX:XX" value=""></label>
+<label>表ID<input id="tid" type="number" required min="0" max="65535" value=""></label>
+<label>裏ID<input id="sid" type="number" required min="0" max="65535" value=""></label>
+<label>並列数<select id="threads"><option value="4">自動（最大4）</option><option value="1">1</option><option value="2">2</option></select></label></div>
+<div class="row"><button type="button" id="save">名前を付けて保存</button><button type="button" id="forget">選択中の保存を削除</button><span id="saved"></span></div>
+<p>初期値はW2用の例です。ROM変更後は必ず本体ごとの実測値（16進）を入力してください。生成は選択の1秒後。設定は外部へ送信しません。</p></details>
+<p>通常の固定シンボル用。おもいでリンク・ひかるおまもりなし。CギアOFF。NPC消費は含みません。</p></fieldset>
+<div class="row"><button id="go">検索する</button><button id="stop" type="button" disabled>中止</button><span id="status" role="status">検索条件を選んでください</span></div><div class="bar"><div id="progress" style="width:0"></div></div></section></form>
+<section><div class="row"><h2 id="count">検索結果　0件</h2><select id="order" aria-label="並び順"><option>消費が少ない順</option><option>合計が高い順</option><option>時刻順</option></select><button id="csv" disabled>CSV保存</button></div>
+<div class="scroll"><table><thead><tr><th>選択日</th><th>ソフト選択</th><th>Timer0</th><th>消費</th><th>色</th><th>性格</th><th>H-A-B-C-D-S</th><th>合計</th><th>初期Seed</th><th>PID</th><th>キー入力</th><th>シンクロ可</th><th>元の性格</th><th>ROM</th></tr></thead><tbody id="rows"></tbody></table></div><p id="note">日付プリセットは操作例です。本体とROMによって結果が異なります。</p></section>
+<script id="engine" type="text/plain">
+const buf=new Uint8Array(52), view=new DataView(buf.buffer)
+let bw
+function configure(q){
+bw=q.game.length===1
+const base={W:0x02215f30,B:0x02215f10,W2:0x021ff9d0,B2:0x021ff9b0}[q.game]
+const offsets=bw?[base,base+252,base+252,base+328,base+328]:
+[q.game==='W2'?0x0209a8fc:0x0209a8dc,q.game==='W2'?0x02039af5:0x02039ac9,base,base+84,base+84]
+offsets.forEach((v,i)=>view.setUint32(i*4,v,true))
+buf[22]=parseInt(q.vc,16)
+}
+const step=x=>BigInt.asUintN(64,x*0x5d588b656c078965n+0x269ec3n)
+function seed(y,m,d,h,i,s){
+buf.set([y,m,d,new Date(Date.UTC(2000+y,m-1,d)).getUTCDay(),h,i,s].map(v=>parseInt(String(v),16)),32)
+if(h>=12)buf[36]|=64
+return crypto.subtle.digest('SHA-1',buf).then(b=>new DataView(b).getBigUint64(0,true))}
+let a=new Uint32Array(415)
+function iv(x,n=8){
+a[0]=x;for(let i=1;i<397+n;i++)a[i]=Math.imul(1812433253,a[i-1]^(a[i-1]>>>30))+i
+let r=[]
+for(let i=0;i<n;i++){let b=(a[i]&0x80000000)|(a[i+1]&0x7fffffff),v=a[i+397]^(b>>>1)^((b&1)?0x9908b0df:0)
+v^=v>>>11;v^=(v<<7)&0x9d2c5680;v^=(v<<15)&0xefc60000;v^=v>>>18;r.push(v>>>27)}
+return r}
+function encounter(x){
+let pid=Number(x>>32n)^65536
+if((pid^tid^sid)&1)pid|=0x80000000
+else pid&=0x7fffffff
+return [pid>>>0,Math.floor(Number(step(x)>>32n)*25/2**32)]
+}
+function start(s){
+let x=step(s)
+function roll(m=101){x=step(x);return Math.floor(Number(x>>32n)*m/2**32)}
+for(let i=0;i<5;i++){
+for(let row of [[100],[50,100],[30,100],[25,30,100],[20,25,33,100]])for(let t of row)if(roll()<=t)break
+if(!bw&&!i){roll();roll();roll()}
+}
+if(!bw)while(new Set([roll(15),roll(15),roll(15)]).size<3){}
+return step(x)
+}
+let tid,sid
+const hex=(x,n)=>x.toString(16).padStart(n,'0').toUpperCase()
+onmessage=async({data:q})=>{
+try{
+configure(q);tid=+q.tid;sid=+q.sid
+view.setUint32(24,parseInt(q.mac.slice(8),16))
+view.setUint32(28,parseInt(q.mac.slice(0,8),16)^(parseInt(q.vf,16)<<24)^parseInt(q.gx,16))
+const date=Date.parse(q.date),total=(q.to-q.from+1)*q.timers.length*q.keys.length
+let done=0
+for(let key of q.keys)for(let timer of q.timers){
+view.setUint16(48,0x2fff^key.mask,true)
+view.setUint16(20,parseInt(timer,16),true)
+for(let k=q.from;k<=q.to;k+=256){
+let tasks=[],rows=[]
+for(let t=k;t<=Math.min(k+255,q.to);t++){
+let d=new Date(date+(t+1)*1000)
+tasks.push(seed(d.getUTCFullYear()-2000,d.getUTCMonth()+1,d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes(),d.getUTCSeconds()))
+}
+let seeds=await Promise.all(tasks)
+for(let [idx,s] of seeds.entries()){
+let v=iv(Number(step(s)>>32n)).slice(bw?0:2,bw?6:8),sum=v.reduce((a,b)=>a+b)
+if(sum<q.sum||v.some((a,i)=>a<q.lo[i]||a>q.hi[i]))continue
+let x=start(s)
+for(let i=0;i<q.min;i++)x=step(x)
+for(let j=q.min;j<=q.max;j++){
+let sync=bw?Number(x>>32n)*65535>=32800*2**32:(x>>63n)===1n
+x=step(x)
+if(q.only&&!sync)continue
+let lower=Number(x>>32n)
+if(((lower^(lower>>>16)^1^tid^sid)&0x7fff)>=8)continue
+let [p,raw]=encounter(x),n=sync&&q.lead>=0?q.lead:raw,z=(p&65535)^(p>>>16)^tid^sid
+if(z>=8||q.color==='d'&&z||q.color==='s'&&!z||q.nature==='neutral'&&n%6||+q.nature>=0&&+q.nature!==n)continue
+rows.push([q.date,new Date((k+idx)*1000).toISOString().slice(11,19),timer,j,z?'★':'◆',n,v.join('-'),sum,hex(s,16),hex(p,8),key.label,sync?'○':'−',raw,q.game])
+}}
+done+=tasks.length
+postMessage({rows,done,total})
+}}
+}catch(e){postMessage({error:String(e)})}}
+</script><script>
+const $=id=>document.getElementById(id),names='がんばりや さみしがり ゆうかん いじっぱり やんちゃ ずぶとい すなお のんき わんぱく のうてんき おくびょう せっかち まじめ ようき むじゃき ひかえめ おっとり れいせい てれや うっかりや おだやか おとなしい なまいき しんちょう きまぐれ'.split(' ')
+names.forEach((n,i)=>$('nature').add(new Option(n,i)))
+for(let id of ['lo','hi']){
+$('ivs').insertAdjacentHTML('beforeend','<span>'+(id==='lo'?'下限':'上限')+'</span>')
+for(let c of 'HABCDS')$('ivs').insertAdjacentHTML('beforeend','<input aria-label="'+c+(id==='lo'?'下限':'上限')+'" required type="number" min="0" max="31" id="'+id+c+'" value="'+(id==='lo'?0:31)+'">')
+}
+let worker,results=[]
+const storageKey='bw-profiles-13',fields=['mac','tid','sid','game','timers','vc','vf','gx','nick']
+function profile(){
+let p=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]))
+p.mac=p.mac.replace(/[:-]/g,'').toUpperCase()
+return p
+}
+function timerList(){return Array.from(new Set($('timers').value.toUpperCase().split(/[,、，\s]+/).filter(Boolean).map(s=>s.padStart(4,'0'))))}
+function valid(p){return /^[A-F0-9]{12}$/.test(p.mac)&&[p.tid,p.sid].every(v=>/^\d+$/.test(v)&&+v<=65535)&&[p.vc,p.vf,p.gx].every(v=>/^[a-f0-9]{1,2}$/i.test(v))&&timerList().length&&timerList().every(t=>/^[A-F0-9]{4}$/.test(t))}
+function restore(p){if(p)for(let key of fields)$(key).value=p[key]}
+let db={active:'',items:[]}
+function redraw(){
+$('profiles').replaceChildren(new Option('未選択',''))
+for(let item of db.items)$('profiles').add(new Option(item.nick,item.nick))
+$('profiles').value=db.active
+}
+function write(next){localStorage.setItem(storageKey,JSON.stringify(next));db=next;redraw()}
+try{let t=JSON.parse(localStorage.getItem(storageKey));if(t&&Array.isArray(t.items)){db=t;redraw();restore(db.items.find(x=>x.nick===db.active))}}catch{}
+$('profiles').onchange=()=>{let key=$('profiles').value;restore(db.items.find(x=>x.nick===key));$('saved').textContent='';estimate();clearResults()}
+$('save').onclick=()=>{try{
+let p=profile()
+if(!p.nick||!valid(p))throw Error('名前、MAC、ID、16進の実測値を確認してください')
+if(db.items.some(x=>x.nick===p.nick)&&!confirm('同じ名前の設定を更新しますか？'))return
+write({active:p.nick,items:db.items.filter(x=>x.nick!==p.nick).concat(p)})
+$('saved').textContent='保存しました'
+}catch(e){$('saved').textContent=e.message}}
+$('forget').onclick=()=>{try{
+let key=$('profiles').value
+if(!key||!confirm(key+' の保存を削除しますか？'))return
+write({active:'',items:db.items.filter(x=>x.nick!==key)})
+$('saved').textContent='削除しました。入力値は維持します'
+}catch(e){$('saved').textContent=e.message}}
+$('game').onchange=()=>{for(let id of ['timers','vc','vf','gx'])$(id).value='';$('nick').value='';$('profiles').value='';$('saved').textContent='切替後の本体設定を入力してください';estimate()}
+names.forEach((n,i)=>$('lead').add(new Option(n,i)))
+const buttons=['A','B','SELECT','START','→','←','↑','↓','R','L','X','Y']
+buttons.forEach((name,i)=>$('keys').insertAdjacentHTML('beforeend','<label class="inline"><input type="checkbox" id="key'+i+'">'+name+'</label>'))
+const boxes=buttons.map((_,i)=>$('key'+i))
+function keyList(){
+let m=$('mode').value,mask=boxes.reduce((v,c,i)=>v|(c.checked?1<<i:0),0),keys=[]
+function add(b){
+if((b&48)===48||(b&192)===192||(b&780)===780)return
+let a=buttons.filter((_,i)=>b&(1<<i))
+if(m==='mix'&&a.length>+$('limit').value)return
+keys.push({mask:b,label:a.join('+')||'なし'})
+}
+if(m==='off')add(0)
+else if(m==='fixed'){if(mask)add(mask)}
+else{if($('zero').checked)add(0);for(let b=mask;b;b=(b-1)&mask)add(b)}
+return keys
+}
+function estimate(){
+let mode=$('mode').value
+for(let el of [$('zero'),$('limit'),$('allkeys')])el.disabled=mode!=='mix'
+let n=keyList().length,secs=1+($('to').valueAsNumber-$('from').valueAsNumber)/1000
+$('estimate').textContent='入力 '+n+'パターン　／　合計 '+(Math.max(0,secs||0)*n*timerList().length).toLocaleString()+'通り。逆方向・ソフトリセットの組み合わせは除外。'
+}
+$('keys').oninput=()=>{if($('mode').value==='off')$('mode').value='fixed'}
+for(let id of ['allkeys','nokeys'])$(id).onclick=()=>{boxes.forEach(c=>c.checked=id==='allkeys');$('conditions').oninput()}
+estimate()
+function preset(k){
+let date=$('date').value,ids=[$('tid').value,$('sid').value]
+let selected=$('profiles').value,p=profile(),th=$('threads').value
+$('form').reset();restore(p);$('profiles').value=selected;$('threads').value=th
+if(k===2){$('date').value=date;$('tid').value=ids[0];$('sid').value=ids[1]}
+else{
+$('date').value='2026-12-'+(24+k)
+$('from').value=$('to').value=k?'01:19:40':'05:17:37'
+$('min').value=$('max').value=k*9
+$('color').value='d';$('nature').value='neutral'
+}
+estimate();clearResults();$('status').textContent='条件を設定しました。「検索する」で計算します'
+}
+;['eve','xmas','day'].forEach((x,i)=>$(x).onclick=()=>preset(i))
+function clearResults(){results=[];$('rows').replaceChildren();$('count').textContent='検索結果　0件';$('csv').disabled=true;$('progress').style.width='0%'}
+function render(){
+let sort=$('order').selectedIndex
+results.sort((a,b)=>a[1].localeCompare(b[1])||a[2].localeCompare(b[2])||a[10].localeCompare(b[10]))
+results.sort((a,b)=>sort===0?a[3]-b[3]||b[7]-a[7]:sort===1?b[7]-a[7]:a[1].localeCompare(b[1]))
+$('rows').innerHTML=results.slice(0,500).map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')
+$('count').textContent='検索結果　'+results.length+'件'+(results.length>500?'（先頭500件）':'')
+$('csv').disabled=!results.length
+}
+$('order').onchange=render
+function finish(msg){
+if(worker)for(let w of worker)w.terminate();worker=null;$('conditions').disabled=$('go').disabled=false;$('stop').disabled=true;$('status').textContent=msg;render()
+}
+$('stop').onclick=()=>finish('中止しました。結果は検索済みの範囲のみです')
+$('conditions').oninput=()=>{estimate();clearResults();$('status').textContent='条件変更済み'}
+$('form').onsubmit=e=>{
+e.preventDefault();if(worker)return
+clearResults()
+let q={timers:[],lo:[],hi:[],keys:keyList(),lead:+$('lead').value,only:$('only').checked}
+let profileData=profile()
+if(!valid(profileData)){finish('MAC・表裏ID・Timer0・VCount・VFrame・GxStatを確認してください');return}
+
+if(!q.keys.length){finish('有効なキーを選んでください。逆方向やリセット操作は使えません');return}
+for(let id of ['min','max','sum','tid','sid'])q[id]=+$ (id).value
+for(let id of ['from','to'])q[id]=$(id).valueAsNumber/1000
+for(let id of ['date','color','nature'])q[id]=$(id).value
+for(let id of ['lo','hi'])q[id]=Array.from('HABCDS',c=>+$(id+c).value)
+Object.assign(q,profileData,{timers:timerList()})
+if(!q.timers.length||q.min>q.max||q.from>q.to||q.lo.some((x,i)=>x>q.hi[i])||q.date==='2099-12-31'&&q.to===86399){finish('Timer0、上下限、時刻を確認してください（2099年末の最終秒は対象外）');return}
+$('conditions').disabled=$('go').disabled=true;$('stop').disabled=false;$('status').textContent='検索中…'
+try{
+let url=URL.createObjectURL(new Blob([$('engine').textContent],{type:'text/javascript'}))
+let pool=worker=[],began=performance.now()
+let seconds=q.to-q.from+1,total=seconds*q.timers.length*q.keys.length
+let size=Math.min(+$('threads').value,navigator.hardwareConcurrency||2,seconds,Math.ceil(total/3000))
+let progress=Array(size).fill(0)
+for(let i=0;i<size;i++){
+let w=new Worker(url);pool.push(w)
+w.onerror=e=>{if(worker===pool)finish('計算エラー '+e.message)}
+w.onmessage=({data:d})=>{
+if(worker!==pool)return
+if(d.error){finish('検索失敗 '+d.error);return}
+for(let r of d.rows){r[12]=names[r[12]];r[5]=names[r[5]];results.push(r)}
+progress[i]=d.done
+let done=progress.reduce((a,b)=>a+b),pct=Math.floor(100*done/total),elapsed=(performance.now()-began)/1000
+$('progress').style.width=pct+'%'
+$('status').textContent='検索中 '+pct+'%　'+results.length+'件　'+size+'並列'+(elapsed>1?'　残り約'+Math.ceil(elapsed*(total-done)/done)+'秒':'')
+if(done===total)finish('検索完了　'+total.toLocaleString()+'通り　'+results.length+'件一致　'+elapsed.toFixed(2)+'秒')
+}
+w.postMessage({...q,from:q.from+Math.floor(seconds*i/size),to:q.from+Math.floor(seconds*(i+1)/size)-1})
+}
+URL.revokeObjectURL(url)
+}catch(e){finish('起動エラー '+e.message)}
+}
+$('csv').onclick=()=>{
+let data=[Array.from(document.querySelectorAll('th'),x=>x.textContent),...results].map(r=>r.join(',')).join('\r\n')
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));a.download='BW-'+results[0][0]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+</script></html>
