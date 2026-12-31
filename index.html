@@ -52,8 +52,8 @@
 <label>表ID<input id="tid" type="number" required min="0" max="65535" value=""></label>
 <label>裏ID<input id="sid" type="number" required min="0" max="65535" value=""></label>
 <label>並列数<select id="threads" aria-describedby="threadsHelp"><option value="4">自動（最大4）</option><option value="1">1</option><option value="2">2</option></select></label></div>
-<p id="timerHelp">Timer0 が2つある場合は、<code>10F8,10FA</code> のようにカンマで区切ると、両方をまとめて検索できます。</p>
-<p id='threadsHelp'>並列数は、検索をいくつに分けて同時に進めるかを決めます。普段は「自動（最大4）」のままで使えます。検索中にほかの操作が遅くなる場合は「2」か「1」に下げてください。</p>
+<p id="timerHelp">Timer0 が複数あるときは、<code>10F8,10FA</code> のようにカンマで区切るとまとめて検索できます。</p>
+<p id='threadsHelp'>並列数は検索をいくつに分けて同時に進めるかを表します。通常は「自動（最大4）」で使えます。検索中にほかの操作が遅くなったら「2」か「1」に下げてください。</p>
 <div class="row"><button type="button" id="save">名前を付けて保存</button><button type="button" id="forget">設定を削除</button><span id="saved"></span></div>
 <p>ソフトの言語はカートリッジに合わせてください。海外版は実機未検証です。<br>Timer0・VCount・VFrame・GxStat には、お使いの本体とソフトで調べた値を16進数で入力してください。最初に表示される値は W2 の例です。</p></details>
 <details id="listPanel"><summary>初期Seedから消費リストを表示</summary>
@@ -77,7 +77,7 @@
 <div class="row"><button type="button" id="neutral">無補正5種を選択</button><button type="button" id="anyNature">指定を解除</button><small>「おくびょう」と「ひかえめ」を選ぶと、どちらの性格も検索できます。何も選ばなければ、すべての性格が対象です。</small></div><div><small>「無補正5種を選択」を押すと、能力に補正がかからない5種類だけにチェックが入ります。その後、自由に追加したり外したりできます。</small></div>
 <div id="natureGrid"></div></details>
 <div class="row"><label>シンクロを使うポケモンの性格<select id="lead"><option value="-1">なし</option></select></label><label class="inline"><input type="checkbox" id="only">シンクロが発動する候補のみ</label></div>
-<p>特性「シンクロ」を使う場合は、手持ちの先頭にいるポケモンの性格を選びます。使わない場合は「なし」のままにしてください。</p><p>例えば「ひかえめ」を指定すると、シンクロが効くときは「ひかえめ」、効かないときは元の性格で検索します。</p>
+<p>特性「シンクロ」を使うときは、手持ちの先頭に置くポケモンの性格を選んでください。使わないときは「なし」を選びます。</p><p>例えば、先頭のポケモンが「ひかえめ」なら、シンクロが発動すると捕まえるポケモンも「ひかえめ」になります。発動しなければ元の性格のままです。検索結果には、捕まえたときの性格が希望に合うものだけが表示されます。</p>
 <div id="ivs"><span>個体値</span><b>H</b><b>A</b><b>B</b><b>C</b><b>D</b><b>S</b></div>
 
 <details id="keybox"><summary id="keysummary">起動時のキー入力なし</summary>
