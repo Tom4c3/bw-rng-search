@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BW / BW2 ｜ 色違い固定乱数</title>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BW / BW2 ｜ 固定乱数サーチ</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1230px;padding:28px 4%;background:#eff4f7;color:#172f45;font:14px/1.65 "Yu Gothic UI",sans-serif}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:17px}small,p,summary{color:#50687a}header b{color:#00776f;letter-spacing:2px}section{background:white;border:1px solid #d5e2e8;border-radius:16px;margin:18px 0;padding:20px;box-shadow:0 4px 14px #19364905}button,input,select{border:1px solid #c8d7df;border-radius:7px;background:white;font:inherit;color:inherit;padding:7px 10px}button,summary{cursor:pointer}button:hover{background:#e0f4ef}button:disabled{opacity:.5;cursor:default}#go{background:#006f68;color:white;padding:10px 28px;border:none;font-weight:bold}fieldset{border:0;padding:0;margin:0;min-width:0}label{display:grid;gap:3px;font-size:13px;font-weight:600}input,select{font:15px monospace}input[type=number]{width:82px}input[type=checkbox]{accent-color:#00776f}.row{margin:12px 0}.inline{display:flex;align-items:center}#ivs{display:grid;grid-template-columns:38px repeat(6,1fr);align-items:center;gap:6px;text-align:center;max-width:650px}#ivs input{width:100%;min-width:0;padding:7px 2px;text-align:center}.bar{height:5px;background:#e3eef1;overflow:hidden;border-radius:6px}.bar div{background:#00a491;height:100%}table{border-collapse:collapse;white-space:nowrap;width:100%;font:14px/1.6 Consolas,monospace}td,th{padding:10px 8px;text-align:left;border-bottom:1px solid #e6eff1}th{background:#f2f7f9;font:600 13px sans-serif}td:nth-child(2),td:nth-child(4),td:nth-child(5){font-weight:bold;color:#006f68}tr:hover{background:#eefbf7}.scroll{overflow:auto;max-height:480px}th{position:sticky;top:0}#status{font-weight:bold}#csv{margin-left:auto}details{margin-top:16px}#presets button{font-size:13px;color:#006961} @media(max-width:600px){body{padding:14px}section{padding:12px}#ivs{gap:2px}#ivs input{font-size:13px}}
 #keys{display:flex;flex-wrap:wrap;gap:6px}#keys label{border:1px solid #cadbe1;border-radius:8px;padding:5px 9px;cursor:pointer}#keys label:has(:checked){background:#def6ee;border-color:#008779}#keybox{padding:12px;background:#f3f8fa;border-radius:10px}select{max-width:100%}#keys label:has(:disabled){opacity:.55}[hidden]{display:none!important}#keybox{background:transparent;padding:0;margin:12px 0}#keybox summary{color:#006f68;font-weight:600}#keybox[open]{background:#f3f8fa;padding:10px}#estimate{font-size:13px}#ivs{grid-template-columns:50px repeat(6,1fr)}#ivs span{font-size:12px}#rows td:nth-child(9){user-select:all}label input{max-width:100%}#conditions>details:first-child{margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid #dde7ec}#conditions>details:first-child summary{font-weight:bold;color:#172f45;font-size:16px} .row{align-items:end}.inline{align-self:center} @media(max-width:600px){#ivs{grid-template-columns:40px repeat(6,1fr)}#ivs input{width:100%}h1{font-size:22px}}
@@ -37,7 +37,14 @@
 #listMsg,#periodInfo{color:#00665f;font-weight:600}#many{width:min(100%,500px)}
 #listPanel label{min-width:0}#extras{width:min(100%,500px)}
 </style>
-<header><div><b>BW・BW2　/　DS・DS Lite</b><h1>色違い固定乱数サーチ</h1></div><p>ソフト全7言語対応　・　公開版 1.8</p></header>
+<header><div><b>BW・BW2　/　DS・DS Lite</b><h1>固定乱数サーチ</h1></div><p>ソフト全7言語対応　・　公開版 1.9</p></header>
+<details id="guide"><summary>対応ポケモンとNPC対策</summary>
+<p><b>BW・BW2共通</b>　コバルオン、テラキオン、ビリジオン、キュレム、ウルガモス</p>
+<p><b>BW2</b>　レジロック、レジアイス、レジスチル、レジギガス、ユクシー、エムリット、アグノム、ヒードラン、クレセリア、ラティオス（B2）、ラティアス（W2）、バルジーナ（B2）、ウォーグル（W2）</p>
+<p><b>色違いが出ない相手</b>　レシラム（B・W2）、ゼクロム（W・B2）、ビクティニ（BWのリバティガーデン島）は「色違いが出ない固定」を選んでください。</p>
+<p><b>BW2で消費がずれる場所</b>　テラキオンは未対戦のトレーナーに見つかり、相手を歩かせてから倒します。エリアを出ずにテラキオンの前でレポートを書いてください。コバルオンとキュレムは消費が少し進むことがあります。</p>
+<p><b>初めてなら後回しに</b>　ユクシーは街の人の動きで消費がずれます。4番道路の砂嵐で消費が速く進むときは、ウォーグル・バルジーナの色違いを狙うのは特に難しくなります。</p>
+<p>NPCや天候で進む分は自動で差し引きません。徘徊、もらうポケモン、隠し穴、色違い固定のオノノクスは対象外です。<a href="https://github.com/Tom4c3/bw-rng-search#対応ポケモンとnpc対策" target="_blank" rel="noopener">場所ごとの対策を読む</a></p></details>
 <form id="form"><section><fieldset id="conditions">
 <details open><summary>本体とソフト</summary>
 <div class="row"><label>保存済み<select id="profiles"><option value="">未選択</option></select></label>
@@ -62,7 +69,7 @@
 <div class="row"><label>初期Seed（16進数）<input id="seedInput" type="text" placeholder="0000000000000000" autocomplete="off" spellcheck="false"></label>
 <label>消費の下限<input type="text" inputmode="numeric" id="listLo" value="0" style="width:84px"></label>
 <label>上限<input type="text" inputmode="numeric" id="listHi" value="50" style="width:84px"></label>
-<label>シンクロを使うポケモンの性格<select id="listLead"><option value="-1">なし</option></select></label>
+<label class="inline"><input type="checkbox" id="listLocked">色違いが出ない固定</label><label>シンクロを使うポケモンの性格<select id="listLead"><option value="-1">なし</option></select></label>
 <button type="button" id="listRun">リスト表示</button></div>
 <div class="row"><label class="inline"><input type="checkbox" id="shinyOnly">色違いのみ</label><button type="button" id="listCsv" disabled>リストをCSV保存</button><span role="status" id="listMsg"></span></div>
 <div class="scroll" id="listView" hidden><table><thead><tr id="listHeader"><th>消費</th><th>色</th><th>捕獲時の性格</th><th>シンクロ可</th><th>シンクロなしの性格</th><th>PID</th><th>H-A-B-C-D-S</th><th>初期Seed</th><th>ROM</th></tr></thead><tbody id="seedRows"></tbody></table></div>
@@ -73,7 +80,8 @@
 <div id="timeFields" hidden><div class="timeField" id="fromBox"><label for="from" id="fromLabel">開始</label><button type="button" data-id="from" data-d="-1" aria-label="開始を1秒戻す">−</button><input id="from" type="text" inputmode="numeric" autocomplete="off" aria-describedby="timeHint" value="00:00:00"><button type="button" data-id="from" data-d="1" aria-label="開始を1秒進める">＋</button></div><div class="timeField" id="toBox"><label for="to" id="toLabel">終了</label><button type="button" data-id="to" data-d="-1" aria-label="終了を1秒戻す">−</button><input id="to" type="text" inputmode="numeric" autocomplete="off" aria-describedby="timeHint" value="23:59:59"><button type="button" data-id="to" data-d="1" aria-label="終了を1秒進める">＋</button></div></div>
 <p id="timeHint" hidden>「051737」と入力すると「05:17:37」になります。＋と−で1秒ずつ調整できます。</p><p role="alert" id="timeError"></p></div>
 <div class="row"><label>消費の下限<input id="min" type="number" min="0" max="999" value="0" required></label><label>上限<input id="max" type="number" min="0" max="999" value="9" required></label></div>
-<div class="row"><label>色違い<select id="color"><option value="all">★ / ◆</option><option value="d">◆</option><option value="s">★</option></select></label><label>個体値合計の下限<input required id="sum" type="number" min="0" max="186" value="0"></label></div>
+<div class="row"><label>色の条件<select id="color" aria-describedby="colorHelp"><option value="all">色違いのみ（★・◆）</option><option value="d">色違い（◆）</option><option value="s">色違い（★）</option><option value="normal">通常色のみ</option><option value="any">色を問わない</option><option value="locked">色違いが出ない固定</option></select></label><label>個体値合計の下限<input required id="sum" type="number" min="0" max="186" value="0"></label></div>
+<p id="colorHelp"></p>
 <details id="naturePanel"><summary>捕まえたい性格（複数選択可）　<span id="chosen">指定なし</span></summary>
 <div class="row"><button type="button" id="neutral">無補正5種を選択</button><button type="button" id="anyNature">指定を解除</button><small>「おくびょう」と「ひかえめ」を選ぶと、どちらの性格も検索できます。何も選ばなければ、すべての性格が対象です。</small></div><div><small>「無補正5種を選択」を押すと、きのみの味で混乱しない5種類の性格だけにチェックが入ります。選んだ後もチェックを変更できます。</small></div>
 <div id="natureGrid"></div></details>
@@ -157,10 +165,16 @@ let r=[]
 for(let i=0;i<n;i++){let b=(a[i]&0x80000000)|(a[i+1]&0x7fffffff),v=a[i+397]^(b>>>1)^((b&1)?0x9908b0df:0)
 v^=v>>>11;v^=(v<<7)&0x9d2c5680;v^=(v<<15)&0xefc60000;v^=v>>>18;r.push(v>>>27)}
 return r}
-function encounter(x){
-let pid=Number(x>>32n)^65536
+function encounter(x,locked){
+let pid=Number(x>>32n)
+if(locked){
+if(((pid&65535)^(pid>>>16)^tid^sid)<8)pid^=0x10000000
+pid^=65536
+}else{
+pid^=65536
 if((pid^tid^sid)&1)pid|=0x80000000
 else pid&=0x7fffffff
+}
 return [pid>>>0,Math.floor(Number(step(x)>>32n)*25/2**32)]
 }
 function start(s){
@@ -175,6 +189,7 @@ return step(x)
 }
 let tid,sid
 const hex=(x,n)=>x.toString(16).padStart(n,'0').toUpperCase()
+function shinySearch(q){return q.color==='all'||q.color==='d'||q.color==='s'}
 function appendRows(q,s,rows,dateLabel,timeText,timer,keyName){
 let v=iv(Number(step(s)>>32n)).slice(bw?0:2,bw?6:8),sum=v.reduce((a,b)=>a+b)
 if(!q.direct&&(sum<q.sum||v.some((a,i)=>a<q.lo[i]||a>q.hi[i])))return
@@ -185,10 +200,10 @@ let sync=bw?Number(x>>32n)*65535>=32800*2**32:(x>>63n)===1n
 x=step(x)
 if(q.only&&!sync)continue
 let lower=Number(x>>32n)
-if(!q.direct&&((lower^(lower>>>16)^1^tid^sid)&0x7fff)>=8)continue
-let [p,raw]=encounter(x),n=sync&&q.lead>=0?q.lead:raw,z=(p&65535)^(p>>>16)^tid^sid
-if(!q.direct&&(z>=8||q.color==='d'&&z||q.color==='s'&&!z||(q.natures.length&&!q.natures.includes(n))))continue
-rows.push([dateLabel,timeText(),timer,j,z>=8?'—':z?'★':'◆',n,v.join('-'),sum,hex(s,16),hex(p,8),keyName,sync?'○':'−',raw,q.game])
+if(!q.direct&&shinySearch(q)&&((lower^(lower>>>16)^1^tid^sid)&0x7fff)>=8)continue
+let [p,raw]=encounter(x,q.color==='locked'),n=sync&&q.lead>=0?q.lead:raw,z=(p&65535)^(p>>>16)^tid^sid
+if(!q.direct&&((shinySearch(q)&&z>=8)||(q.color==='normal'&&z<8)||q.color==='d'&&z||q.color==='s'&&!z||(q.natures.length&&!q.natures.includes(n))))continue
+rows.push([dateLabel,timeText(),timer,j,z>=8?'通常色':z?'★':'◆',n,v.join('-'),sum,hex(s,16),hex(p,8),keyName,sync?'○':'−',raw,q.game])
 
 }}
 onmessage=async({data:q})=>{
@@ -209,9 +224,10 @@ for(let day of q.dates)for(let key of q.keys)for(let timer of q.timers){
 let date=Date.parse(day)
 view.setUint16(48,0x2fff^key.mask,true)
 view.setUint16(20,parseInt(timer,16),true)
-for(let k=q.from;k<=q.to;k+=256){
+const batch=Math.min(256,Math.max(1,Math.floor(4096/(q.max-q.min+1))))
+for(let k=q.from;k<=q.to;k+=batch){
 let tasks=[],rows=[]
-for(let t=k;t<=Math.min(k+255,q.to);t++){
+for(let t=k;t<=Math.min(k+batch-1,q.to);t++){
 let d=new Date(date+(t+1)*1000)
 tasks.push(seed(d.getUTCFullYear()-2000,d.getUTCMonth()+1,d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes(),d.getUTCSeconds()))
 }
@@ -378,6 +394,8 @@ if(!$('until').value)$('until').value=$('date').value
 if(!$('yearEnd').value)$('yearEnd').value=Math.min(2099,+$('date').value.slice(0,4)+1)
 }
 function estimate(){
+let color=$('color').value
+$('colorHelp').textContent=(color==='locked'?'レシラム・ゼクロム・ビクティニ用。色違いにならないように補正した性格値（PID）を表示します。':color==='normal'?'色違いも出る相手から通常色だけを探します。':color==='any'?'通常色と色違いの両方を探します。':'レシラム・ゼクロム・ビクティニは「色違いが出ない固定」を選んでください。')+(['normal','any','locked'].includes(color)?' まずは時刻や個体値を絞ってください。検索結果は最大10万件です。':'')
 periodUI()
 let days=datesForSearch().length
 $('periodInfo').textContent=days?days+'日分'+($('period').value==='annual'?'（存在する日だけ）':''):'日付を確認してください'
@@ -407,7 +425,7 @@ Array.from($('rows').rows).forEach((tr,i)=>{
 let r=results[i],link=document.createElement('button')
 link.type='button';link.className='seedLink';link.textContent=r[8];link.onclick=()=>{
 $('listPanel').open=true;$('seedInput').value=r[8];$('listLo').value=Math.max(0,r[3]-10);$('listHi').value=r[3]+10
-$('listLead').value=$('lead').value;$('shinyOnly').checked=false;listRun(r[3]);$('listPanel').scrollIntoView({block:'start'})
+$('listLocked').checked=$('color').value==='locked';setListMode();$('listLead').value=$('lead').value;$('shinyOnly').checked=false;listRun(r[3]);$('listPanel').scrollIntoView({block:'start'})
 }
 tr.cells[8].replaceChildren(link)
 })
@@ -451,8 +469,10 @@ w.onerror=e=>{if(worker===pool)finish('計算エラー '+e.message)}
 w.onmessage=({data:d})=>{
 if(worker!==pool)return
 if(d.error){finish('検索失敗 '+d.error);return}
-if(results.length+d.rows.length>100000){finish('10万件を超えたため中止しました。検索済みの一部のみ表示しています。条件を絞ってください');return}
+const capped=results.length+d.rows.length>100000
+if(capped)d.rows.length=100000-results.length
 for(let r of d.rows){r[12]=names[r[12]];r[5]=names[r[5]];results.push(r)}
+if(capped){finish('10万件で検索を中止しました。結果は一部のみです。時刻や個体値を絞ってください。');return}
 progress[i]=d.done
 let done=progress.reduce((a,b)=>a+b),pct=Math.floor(100*done/total),elapsed=(performance.now()-began)/1000
 $('progress').style.width=pct+'%'
@@ -474,14 +494,20 @@ function clearList(){
 listWorker?.terminate();listWorker=null;listData=[];$('seedRows').replaceChildren();$('listView').hidden=true;$('listCsv').disabled=true;$('listMsg').textContent=''
 }
 function displayList(){
-let hits=listData.filter(r=>r[1]!=='—'),data=$('shinyOnly').checked?hits:listData
+let hits=listData.filter(r=>r[1]!=='通常色'),data=$('shinyOnly').checked?hits:listData
 $('listMsg').textContent=listData.length+'件中 色違い'+hits.length+'件'
 $('listCsv').disabled=!data.length
 $('listView').hidden=!data.length
-$('seedRows').innerHTML=data.map(r=>'<tr class="'+(r[1]!=='—'?'hit ':'')+(r[0]===selectedAdvance?'mark':'')+'"><td>'+r.join('</td><td>')+'</td></tr>').join('')
+$('seedRows').innerHTML=data.map(r=>'<tr class="'+(r[1]!=='通常色'?'hit ':'')+(r[0]===selectedAdvance?'mark':'')+'"><td>'+r.join('</td><td>')+'</td></tr>').join('')
 let mark=$('seedRows').querySelector('.mark')
 $('listView').scrollTop=mark?mark.offsetTop-$('listView').clientHeight/2:0
 }
+function setListMode(){
+$('shinyOnly').disabled=$('listLocked').checked
+if($('listLocked').checked)$('shinyOnly').checked=false
+}
+$('listLocked').onchange=setListMode
+$('form').addEventListener('reset',()=>queueMicrotask(setListMode))
 function listRun(target=-1){
 clearList()
 selectedAdvance=target
@@ -492,7 +518,7 @@ if(!['tid','sid'].every(k=>/^\d+$/.test($(k).value)&&+$(k).value<=65535))return 
 let min=+$('listLo').value,max=+$('listHi').value
 if(!['listLo','listHi'].every(k=>/^\d{1,5}$/.test($(k).value))||max<min||max-min>4999)return err('消費は0〜99999、1回の表示は5000件までです')
 $('seedInput').value=seed.padStart(16,'0')
-let q={direct:true,seed,min,max,romLang:$('romLang').value,game:$('game').value,tid:+$('tid').value,sid:+$('sid').value,lead:+$('listLead').value}
+let q={direct:true,color:$('listLocked').checked?'locked':'any',seed,min,max,romLang:$('romLang').value,game:$('game').value,tid:+$('tid').value,sid:+$('sid').value,lead:+$('listLead').value}
 let url=URL.createObjectURL(new Blob([$('engine').textContent],{type:'text/javascript'}))
 let w=listWorker=new Worker(url);URL.revokeObjectURL(url)
 w.onmessage=({data:d})=>{
@@ -514,7 +540,7 @@ if(e.target.id==='shinyOnly'){if(listData.length)displayList()}else clearList()
 for(let id of ['tid','sid','game','profiles'])$(id).addEventListener('input',clearList)
 $('form').addEventListener('reset',clearList)
 $('listCsv').onclick=()=>{
-let rows=listData.filter(r=>!$('shinyOnly').checked||r[1]!=='—')
+let rows=listData.filter(r=>!$('shinyOnly').checked||r[1]!=='通常色')
 let csv=[Array.from($('listHeader').cells,c=>c.textContent),...rows].map(row=>row.join(',')).join('\r\n')
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='BW-'+rows[0][7]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
