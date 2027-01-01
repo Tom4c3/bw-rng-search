@@ -231,3 +231,15 @@ BWでは最初の6個、BW2では最初の2個を飛ばした次の6個を、HP�
 npx --yes --package assemblyscript@0.27.31 asc starter.ts --runtime stub --initialMemory 1 -O3 -o starter.wasm
 node test-starter.cjs
 ```
+
+## 固定乱数サーチの高速化
+
+固定乱数サーチは、起動時刻からの初期Seed生成、色違い候補の抽出、個体値の絞り込みにWebAssemblyを使用します。最終判定は従来のJavaScriptで行います。WASMはindex.htmlに内蔵しており、初期化できない環境では従来のWeb Crypto方式に戻ります。固定乱数サーチ単体のオフライン利用にはindex.htmlだけを保存してください。
+
+boot.tsは御三家と固定の共通処理です。変更した場合は両方のWASMを再ビルドしてください。以下は固定版の再ビルドとJavaScript版との比較手順です（Node.js 22以上）。
+
+```sh
+npx --yes --package assemblyscript@0.27.31 asc fixed.ts --runtime stub --initialMemory 1 -O3 -o fixed.tmp.wasm
+node embed-fixed.cjs fixed.tmp.wasm
+node test-fixed.cjs
+```

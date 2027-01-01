@@ -38,7 +38,7 @@
 #listMsg,#periodInfo{color:#00665f;font-weight:600}#many{width:min(100%,500px)}
 #listPanel label{min-width:0}#extras{width:min(100%,500px)}
 nav{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid #c8d7df}nav a{padding:9px 12px;text-decoration:none;color:#50687a;font-weight:bold}nav [aria-current]{color:#006f68;border-bottom:3px solid}</style>
-<header><div><b>BW・BW2　/　DS・DS Lite</b><h1>固定乱数サーチ</h1></div><p>ソフト全7言語対応　・　公開版 1.9</p></header>
+<header><div><b>BW・BW2　/　DS・DS Lite</b><h1>固定乱数サーチ</h1></div><p>ソフト全7言語対応　・　公開版 1.10</p></header>
 <nav aria-label="ページ"><a href="index.html" aria-current="page">固定乱数サーチ</a><a href="starter.html">御三家乱数サーチ</a></nav>
 <details id="guide"><summary>対応ポケモンとNPC対策</summary>
 <style>#guide table{width:100%;min-width:0;white-space:normal;table-layout:fixed}#guide th,#guide td{position:static;white-space:normal;overflow-wrap:anywhere;text-align:left;vertical-align:top;padding:7px;line-height:1.6}#guide th:first-child{width:18%}#guide th:last-child{width:31%}#guide td:last-child{color:#536779;background:#f1f4f6}</style>
@@ -196,6 +196,35 @@ return step(x)
 }
 let tid,sid
 const hex=(x,n)=>x.toString(16).padStart(n,'0').toUpperCase()
+const fixedBinary='AGFzbQEAAAABEwJgAn5/AX5gCH9/f39/f39/AX8DAwIAAQUDAQABBgYBfgFCAAsHEwIGZmlsdGVyAAEGbWVtb3J5AgAK5AwChAUBAn8gACQAA0AgAkEFSARAIwBC5ZKe4NbsoqzdAH5Cw72aAXwkACMAQuWSnuDW7KKs3QB+QsO9mgF8JAAjAEIgiELlAH5CIIinQTJLBEAjAELlkp7g1uyirN0AfkLDvZoBfCQACyMAQuWSnuDW7KKs3QB+QsO9mgF8JAAjAEIgiELlAH5CIIinQR5LBEAjAELlkp7g1uyirN0AfkLDvZoBfCQACyMAQuWSnuDW7KKs3QB+QsO9mgF8JAAjAEIgiELlAH5CIIinQRlLBH8jAELlkp7g1uyirN0AfkLDvZoBfCQAIwBCIIhC5QB+QiCIp0EeSwVBAAsEQCMAQuWSnuDW7KKs3QB+QsO9mgF8JAALIwBC5ZKe4NbsoqzdAH5Cw72aAXwkACMAQiCIQuUAfkIgiKdBFEsEfyMAQuWSnuDW7KKs3QB+QsO9mgF8JAAjAEIgiELlAH5CIIinQRlLBUEACwR/IwBC5ZKe4NbsoqzdAH5Cw72aAXwkACMAQiCIQuUAfkIgiKdBIUsFQQALBEAjAELlkp7g1uyirN0AfkLDvZoBfCQACyABIAJyRQRAIwBCnbfU1eaoqMUyfkL95Y6GuprK+gp8JAALIAJBAWohAgwBCwsgAQRAIwBC5ZKe4NbsoqzdAH5Cw72aAXwPCwNAIwBC5ZKe4NbsoqzdAH5Cw72aAXwkACMAQiCIQg9+QiCIpyECIwBC5ZKe4NbsoqzdAH5Cw72aAXwkACMAQiCIQg9+QiCIpyEBIwBC5ZKe4NbsoqzdAH5Cw72aAXwkACMAQiCIQg9+QiCIpyIDIAFHIAEgAkdxIAIgA0dxRQ0ACyMAQuWSnuDW7KKs3QB+QsO9mgF8C9sHAgl/An4DQCAAIAFIBEAgAEH/ogVGBEBBoCAgBzYCAAtBpCAgAEEBakGAowVvIghBkBxtIglBCm8gCUEKbUEEdGpBwABBACAJQQxOG3JBGHQgCEE8bUE8byIJQQpvIAlBCm1BBHRqQRB0ciAIQTxvIghBCm8gCEEKbUEEdGpBCHRyNgIAQQAhDkGBxpS6BiEJQYnXtv5+IQpB/rnrxXkhC0H2qMmBASEIQfDDy558IQxBECENA0AgDUHQAEgEQCANQQJ0IhBBgCBqIBBBwB9qKAIAIBBByB9qKAIAIBBB9B9qKAIAIBBB4B9qKAIAc3NzQQF3NgIAIA1BAWohDQwBCwsDQCAOQdAASARAIA5BAnRBgCBqKAIAIA5BFEgEfyAKIAtxIApBf3MgCHFyQZnzidQFagUgDkEoSAR/IAogC3MgCHNBodfn9gZqBSAOQTxIBH8gCCALcSAKIAtxIAggCnFyckGkhpGHB2sFIAogC3MgCHNBqvz0rANrCwsLIAlBBXdqIAxqaiENIAghDCALIQggCkEedyELIAkhCiANIQkgDkEBaiEODAELCyAJQYHGlLoGaiIIQYD+g3hxQQh3IAhB/4H8B3FBCHhyrSAKQfeoyYEBayIIQYD+g3hxQQh3IAhB/4H8B3FBCHhyrUIghoQhESAFQQBOBEACQCARQuWSnuDW7KKs3QB+QsO9mgF8IAIQACESQQAhCANAIAQgCE4EQCASQuWSnuDW7KKs3QB+QsO9mgF8IhJCIIinIQpBASEJIAMgCEwEfyAKIApBEHZzQQFzIAVzQf//AXFBCEkFQQALDQIgCEEBaiEIDAELC0EAIQkLBUEBIQkLAkAgCUUNACAGIQhBjQNBjwMgAhshC0GIJyARQuWSnuDW7KKs3QB+QsO9mgF8QiCIpyIKNgIAQQEhCQJAA0AgCSALQQZqSARAIAogCkEednNB5ZKe4AZsIAlqIQogCUEJSARAIAlBAnRBiCdqIAo2AgALIAkgC04EQEEAIQwgCiAJQQJ0QdQaaiINKAIAQYCAgIB4cSANKAIEQf////8HcXIiDUEBdnNB3+GiyHlBACANQQFxG3MiDSANQQt2cyINIA1BB3RBgK2x6XlxcyINIA1BD3RBgICY/n5xcyINIA1BEnZzQRt2Ig0gCUHsJ2ogC2stAABIBH9BAQUgDSAJQfInaiALay0AAEoLDQMgCCANayEICyAJQQFqIQkMAQsLIAhBAEwhDAsgDEUNACAPQQR0IghBgEBrIAA2AgAgCEGIwABqIBE3AwAgD0EBaiEPCyAAQQFqIQAMAQsLIA8L'
+function accelerator(q){
+  try{
+    const bytes=Uint8Array.from(atob(fixedBinary),c=>c.charCodeAt(0))
+    const {memory,filter}=new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports
+    const data=new DataView(memory.buffer),words=new Uint32Array(memory.buffer,4096,16)
+    new Uint8Array(memory.buffer,5100,12).set([...q.lo,...q.hi])
+    words[13]=0x80000000;words[15]=416
+    const bcd=n=>parseInt(String(n),16)
+    function dateWord(ms){
+      const d=new Date(ms)
+      return bcd(d.getUTCFullYear()-2000)<<24|bcd(d.getUTCMonth()+1)<<16|bcd(d.getUTCDate())<<8|d.getUTCDay()
+    }
+    let next
+    return {
+      prepare(date){
+        for(let w=0;w<13;w++)words[w]=view.getUint32(w*4)
+        words[8]=dateWord(date);next=dateWord(date+86400000)
+      },
+      search(k,end,add){
+        const count=filter(k,end,bw,q.min,q.max,shinySearch(q)?tid^sid:-1,q.sum,next)
+        for(let i=0;i<count;i++){
+          const pos=8192+i*16
+          add(data.getInt32(pos,true),data.getBigUint64(pos+8,true))
+        }
+      }
+    }
+  }catch{return null}
+}
 function shinySearch(q){return q.color==='all'||q.color==='d'||q.color==='s'}
 function appendRows(q,s,rows,dateLabel,timeText,timer,keyName){
 let v=iv(Number(step(s)>>32n)).slice(bw?0:2,bw?6:8),sum=v.reduce((a,b)=>a+b)
@@ -226,23 +255,28 @@ view.setUint32(24,parseInt(q.mac.slice(8),16))
 view.setUint32(28,parseInt(q.mac.slice(0,8),16)^(parseInt(q.vf,16)<<24)^parseInt(q.gx,16))
 const total=(q.to-q.from+1)*q.timers.length*q.keys.length*q.dates.length
 let done=0
+const fast=accelerator(q)
 let pending=[],last=0
 for(let day of q.dates)for(let key of q.keys)for(let timer of q.timers){
 let date=Date.parse(day)
 view.setUint16(48,0x2fff^key.mask,true)
 view.setUint16(20,parseInt(timer,16),true)
+if(fast)fast.prepare(date)
 const batch=Math.min(256,Math.max(1,Math.floor(4096/(q.max-q.min+1))))
 for(let k=q.from;k<=q.to;k+=batch){
-let tasks=[],rows=[]
-for(let t=k;t<=Math.min(k+batch-1,q.to);t++){
+const end=Math.min(k+batch,q.to+1),rows=[]
+const add=(t,s)=>appendRows(q,s,rows,day,()=>new Date(t*1000).toISOString().slice(11,19),timer,key.label)
+if(fast)fast.search(k,end,add)
+else{
+const tasks=[]
+for(let t=k;t<end;t++){
 let d=new Date(date+(t+1)*1000)
 tasks.push(seed(d.getUTCFullYear()-2000,d.getUTCMonth()+1,d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes(),d.getUTCSeconds()))
 }
-let seeds=await Promise.all(tasks)
-for(let [idx,s] of seeds.entries()){
-appendRows(q,s,rows,day,()=>new Date((k+idx)*1000).toISOString().slice(11,19),timer,key.label)
+const seeds=await Promise.all(tasks)
+seeds.forEach((s,i)=>add(k+i,s))
 }
-done+=tasks.length
+done+=end-k
 for(let row of rows)pending.push(row)
 if(done===total||done-last>=2048||pending.length>=512){
 postMessage({rows:pending,done,total});last=done;pending=[]
