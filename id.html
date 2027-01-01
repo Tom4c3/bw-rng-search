@@ -1,0 +1,52 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BW・BW2 ID調整</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1230px;padding:28px 4%;background:#eff4f7;color:#172f45;font:14px/1.65 "Yu Gothic UI",sans-serif}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:17px}small,p,summary{color:#50687a}header b{color:#00776f;letter-spacing:2px}section{background:white;border:1px solid #d5e2e8;border-radius:16px;margin:18px 0;padding:20px;box-shadow:0 4px 14px #19364905}button,input,select{border:1px solid #c8d7df;border-radius:7px;background:white;font:inherit;color:inherit;padding:7px 10px}button,summary{cursor:pointer}button:hover{background:#e0f4ef}button:disabled{opacity:.5;cursor:default}#go{background:#006f68;color:white;padding:10px 28px;border:none;font-weight:bold}fieldset{border:0;padding:0;margin:0;min-width:0}label{display:grid;gap:3px;font-size:13px;font-weight:600}input,select{font:15px monospace}input[type=number]{width:82px}input[type=checkbox]{accent-color:#00776f}.row{margin:12px 0}.inline{display:flex;align-items:center}#ivs{display:grid;grid-template-columns:38px repeat(6,1fr);align-items:center;gap:6px;text-align:center;max-width:650px}#ivs input{width:100%;min-width:0;padding:7px 2px;text-align:center}.bar{height:5px;background:#e3eef1;overflow:hidden;border-radius:6px}.bar div{background:#00a491;height:100%}table{border-collapse:collapse;white-space:nowrap;width:100%;font:14px/1.6 Consolas,monospace}td,th{padding:10px 8px;text-align:left;border-bottom:1px solid #e6eff1}th{background:#f2f7f9;font:600 13px sans-serif}td:nth-child(2),td:nth-child(4),td:nth-child(5){font-weight:bold;color:#006f68}tr:hover{background:#eefbf7}.scroll{overflow:auto;max-height:480px}th{position:sticky;top:0}#status{font-weight:bold}#csv{margin-left:auto}details{margin-top:16px}#presets button{font-size:13px;color:#006961} @media(max-width:600px){body{padding:14px}section{padding:12px}#ivs{gap:2px}#ivs input{font-size:13px}}
+nav{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid #c8d7df}nav a{padding:9px 12px;text-decoration:none;color:#50687a;font-weight:bold}nav [aria-current]{color:#006f68;border-bottom:3px solid}
+input,select{max-width:100%;min-width:0}label{max-width:100%}select{font:inherit}input.year{width:96px}#nats{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:5px;margin:10px 0}#nats label{display:flex}summary,.link{color:#006f68;font-weight:bold}.link{font:inherit;text-decoration:underline;border:0;padding:2px;background:none}dialog{width:min(650px,95%);border:0;border-radius:16px;color:inherit}dialog::backdrop{background:#1235}tr.hit{background:#d5f6ec}#status{overflow-wrap:anywhere}h2 span{font:14px sans-serif;color:#00776f;margin-right:10px}#estimate{font-variant-numeric:tabular-nums}button:focus-visible,a:focus-visible{outline:3px solid #219a8b}
+@media(max-width:510px){nav a{font-size:12px;padding:9px 5px}nav{flex-wrap:wrap}}</style>
+<header><div><b>BW・BW2　/　DS・DS Lite</b><h1>ID調整</h1></div><p>セーブデータなし　・　キー入力なし</p></header>
+<nav aria-label="ページ"><a href="index.html">固定乱数サーチ</a><a href="starter.html">御三家乱数サーチ</a><a href="id.html" aria-current="page">ID調整</a></nav>
+<form id="search"><fieldset id="inputs">
+<section><h2><span>01</span>ソフトと本体</h2>
+<div class="row"><label>保存済みの設定<select id="profiles"><option value="">手入力</option></select></label><p>固定乱数サーチで保存した本体設定を読み込めます。</p></div>
+<div class="row"><label>ソフトの言語<select id="romLang"><option value="ja">日本語</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="es">Español</option><option value="ko">한국어</option></select></label>
+<label>ソフト<select id="game"><option>W2</option><option>B2</option><option>W</option><option>B</option></select></label>
+<label>Timer0（16進数）<input id="timers" required value="10F8" placeholder="10F8,10FA"></label>
+<label>VCount<input id="vc" size="4" maxlength="2" required value="82"></label>
+<label>VFrame<input id="vf" size="4" maxlength="2" required value="06"></label>
+<label>GxStat<input id="gx" size="4" maxlength="2" required value="06"></label>
+<label>MACアドレス<input required id="mac" maxlength="17" placeholder="XX:XX:XX:XX:XX:XX"></label></div>
+<p>Timer0はカンマ区切りで複数指定できます。現在の表ID・裏IDは読み込みません。</p></section>
+<section><h2><span>02</span>希望するID</h2>
+<p>表ID・裏ID・PIDのうち、1つ以上を指定してください。空欄は指定なしです。</p>
+<div class="row"><label>表ID（10進）<input id="tid" inputmode="numeric" size="7" maxlength="5" pattern="[0-9]{1,5}" placeholder="0〜65535"></label>
+<label>裏ID（10進）<input id="sid" inputmode="numeric" size="7" maxlength="5" pattern="[0-9]{1,5}" placeholder="0〜65535"></label>
+<label>色違いにするPID（16進）<input id="pid" size="12" maxlength="8" pattern="[0-9A-Fa-f]{8}" placeholder="8桁"></label>
+<label>PIDの種類<select id="kind"><option>御三家・通常の判定</option><option>固定・野生の補正あり</option></select></label></div>
+<p>固定・野生では最終PIDを入力してください。色違いにならないポケモンには使えません。</p>
+<div class="row"><label>「いいえ」最少回数<input id="min" type="number" required min="0" max="99" value="0"></label>
+<label>最多回数<input id="max" type="number" required min="0" max="99" value="10"></label></div>
+<p>主人公の名前確認で指定回数だけ「いいえ」を選び、次に「はい」を選びます。0回なら最初に「はい」です。</p></section>
+<section><h2><span>03</span>ソフトを選ぶ日時</h2>
+<div class="row"><label>開始日<input type="date" id="first" min="2000-01-01" max="2099-12-31" required></label>
+<label>終了日<input type="date" id="last" min="2000-01-01" max="2099-12-31" required></label>
+<label>毎日の開始時分<input id="from" type="time" required value="00:00"></label>
+<label>終了時分<input id="to" type="time" required value="23:59"></label>
+<label>毎分の起動秒（下限）<input id="lo" type="number" required min="0" max="59" value="0"></label>
+<label>上限<input id="hi" type="number" required min="0" max="59" value="59"></label></div>
+<p>表示日時にソフトを選び、白画面中はボタンを離してください。初期Seed生成は1秒後です。</p>
+<p id="estimate"></p></section></fieldset>
+<div class="row"><button id="go">検索する</button><button type="button" id="stop" disabled>中止</button><span id="status" role="status"></span></div>
+<div class="bar"><div id="progress" style="width:0"></div></div></form>
+<section><div class="row"><h2 id="count">検索結果　0件</h2>
+<select id="order" aria-label="並び順"><option>「いいえ」が少ない順</option><option>日時順</option><option>表ID順</option><option>裏ID順</option></select>
+<button id="csv" disabled>CSV保存</button></div>
+<p>「詳細・引継ぎ」で前後のIDを確認できます。検索は5万件で停止します。</p>
+<div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row"><button id="prev" disabled>前へ</button><span id="page"></span><button id="next" disabled>次へ</button></div></section>
+<dialog id="detail"><form method="dialog"><button style="float:right">閉じる</button></form><h2 id="title"></h2><p id="sub"></p>
+<div class="row"><button id="fixed">固定乱数へ引き継ぐ</button><button id="starter">御三家へ引き継ぐ</button></div>
+<p id="transfer">選んだID・Timer0・本体設定を入力欄に反映します。保存済みの設定は変更しません。</p>
+<div class="scroll"><table><thead><tr><th>いいえ</th><th>消費</th><th>表ID</th><th>裏ID</th></tr></thead><tbody id="around"></tbody></table></div></dialog>
+<script src="starter-core.js"></script><script src="id-core.js"></script><script src="id.js"></script></html>

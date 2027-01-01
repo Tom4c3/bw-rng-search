@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | [固定乱数サーチ](https://tom4c3.github.io/bw-rng-search/) | BW・BW2 | 固定シンボルの色違い・通常色の検索、消費リストの確認 |
 | [御三家乱数サーチ](https://tom4c3.github.io/bw-rng-search/starter.html) | BW2 | 色違いのツタージャ・ポカブ・ミジュマルの検索、Lv.5実数値の確認 |
+| [ID調整](https://tom4c3.github.io/bw-rng-search/id.html) | BW・BW2 | 希望の表ID・裏IDや特定のPIDを色違いにできる起動日時の検索 |
 
 ## はじめに
 
@@ -198,10 +199,28 @@ Timer0 が1つなら、調べた値をそのまま入力します。複数ある
 <details>
 <summary>受け取り条件・検索上限・オフラインでの使い方</summary>
 
-- DS・DS Lite、起動時のキー入力なし、おもいでリンク未使用、CギアOFFを想定しています。表示時刻はSeed生成の1秒前です。
+- DS・DS Lite、起動時のキー入力なし、おもいでリンク未使用を想定しています。表示時刻はSeed生成の1秒前です。
 - 消費にはNPCによる変動も含まれます。初期Seedを押すと前後6消費の性格・性別・個性を確認できます。計算結果は実機での成功を保証するものではありません。
 - 50件ずつ表示し、5万件で停止します。中止時のCSVと並べ替えの対象は検索済みの候補です。並列処理のため、途中の候補が日時順に揃うとは限りません。
 - 御三家ページはWebAssemblyとWeb Workerを使用します。GitHub PagesまたはローカルHTTPサーバー経由で開いてください。入力した設定の計算はブラウザ内で行います。
+
+</details>
+
+## ID調整
+
+セーブデータなし・キー入力なしで新しく始める場合の検索です。既存のセーブデータの裏IDを特定する機能ではありません。
+
+<details>
+<summary>希望ID・PIDの指定と引き継ぎ</summary>
+
+1. 本体設定を選び、希望する表ID・裏ID（10進数）または色違いにしたい最終PID（16進数8桁）を入力します。空欄の条件は無視します。固定・野生では補正ありを選びます。
+2. 日付と起動時分、毎分の秒数を指定します。表IDと裏IDを両方指定すると候補が少ないため、見つからない場合は期間を広げてください。
+3. 指定時刻に起動し、主人公の名前確認で表示回数だけ「いいえ」を選んだ後に「はい」を選びます。
+4. 「詳細・引継ぎ」で前後のIDを照合できます。選んだ本体設定・Timer0・IDは固定乱数または御三家（BW2のみ）の入力欄に反映されます。保存済み設定は上書きしません。
+
+ID調整の初期Seedは固定・御三家の表示値から1回進めた値です。詳細画面で両方を確認できます。W2の成功記録と照合済みで、他の作品は実機未検証です。
+
+参考　[PokéFinderのID判定](https://github.com/Admiral-Fish/PokeFinder/blob/master/Core/Gen5/Generators/IDGenerator5.cpp)・[自動消費の計算](https://github.com/Admiral-Fish/PokeFinder/blob/master/Core/Util/Utilities.cpp)
 
 </details>
 
@@ -265,18 +284,20 @@ BWでは最初の6個、BW2では最初の2個を飛ばした次の6個を、HP�
 <details>
 <summary>WASMの再ビルドと動作テスト</summary>
 
-### 御三家用WASMの再ビルドとテスト
+### 御三家・ID調整用WASMの再ビルドとテスト
 
 ```sh
 npx --yes --package assemblyscript@0.27.31 asc starter.ts --runtime stub --initialMemory 1 -O3 -o starter.wasm
 node test-starter.cjs
+npx --yes --package assemblyscript@0.27.31 asc id.ts --runtime stub --initialMemory 1 -O3 -o id.wasm
+node test-id.cjs
 ```
 
 ### 固定乱数サーチの高速化
 
 固定乱数サーチは、起動時刻からの初期Seed生成、色違い候補の抽出、個体値の絞り込みにWebAssemblyを使用します。最終判定は従来のJavaScriptで行います。WASMはindex.htmlに内蔵しており、初期化できない環境では従来のWeb Crypto方式に戻ります。固定乱数サーチ単体のオフライン利用にはindex.htmlだけを保存してください。
 
-boot.tsは御三家と固定の共通処理です。変更した場合は両方のWASMを再ビルドしてください。以下は固定版の再ビルドとJavaScript版との比較手順です（Node.js 22以上）。
+boot.tsは3ツールの共通処理です。変更した場合は全ツールのWASMを再ビルドしてください。以下は固定版の再ビルドとJavaScript版との比較手順です（Node.js 22以上）。
 
 ```sh
 npx --yes --package assemblyscript@0.27.31 asc fixed.ts --runtime stub --initialMemory 1 -O3 -o fixed.tmp.wasm

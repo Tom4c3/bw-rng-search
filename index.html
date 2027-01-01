@@ -37,11 +37,11 @@
 .seedLink{font:inherit;padding:3px 5px;text-decoration:underline;border:0}
 #listMsg,#periodInfo{color:#00665f;font-weight:600}#many{width:min(100%,500px)}
 #listPanel label{min-width:0}#extras{width:min(100%,500px)}
-nav{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid #c8d7df}nav a{padding:9px 12px;text-decoration:none;color:#50687a;font-weight:bold}nav [aria-current]{color:#006f68;border-bottom:3px solid}</style>
+nav{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid #c8d7df}nav a{padding:9px 12px;text-decoration:none;color:#50687a;font-weight:bold}nav [aria-current]{color:#006f68;border-bottom:3px solid}@media(max-width:510px){nav a{font-size:12px;padding:9px 5px}nav{flex-wrap:wrap}}</style>
 <header><div><b>BW・BW2　/　DS・DS Lite</b><h1>固定乱数サーチ</h1></div><p>ソフト全7言語対応　・　公開版 1.10</p></header>
-<nav aria-label="ページ"><a href="index.html" aria-current="page">固定乱数サーチ</a><a href="starter.html">御三家乱数サーチ</a></nav>
+<nav aria-label="ページ"><a href="index.html" aria-current="page">固定乱数サーチ</a><a href="starter.html">御三家乱数サーチ</a><a href="id.html">ID調整</a></nav>
 <details id="guide"><summary>対応ポケモンとNPC対策</summary>
-<style>#guide table{width:100%;min-width:0;white-space:normal;table-layout:fixed}#guide th,#guide td{position:static;white-space:normal;overflow-wrap:anywhere;text-align:left;vertical-align:top;padding:7px;line-height:1.6}#guide th:first-child{width:18%}#guide th:last-child{width:31%}#guide td:last-child{color:#536779;background:#f1f4f6}</style>
+<style>#guide table{width:100%;min-width:0;white-space:normal;table-layout:fixed}#guide th,#guide td{position:static;white-space:normal;overflow-wrap:anywhere;text-align:left;vertical-align:top;padding:7px;line-height:1.6}#guide th:first-child{width:18%}#guide th:last-child{width:31%}#guide td:last-child{color:#536779;background:#f1f4f6}@media(max-width:510px){nav a{font-size:12px;padding:9px 5px}nav{flex-wrap:wrap}}</style>
 <table><thead><tr><th>ソフト</th><th>色違いの乱数調整におすすめ</th><th>非推奨（理由）</th></tr></thead><tbody>
 <tr><td>BW</td><td>ウルガモス、コバルオン、テラキオン、ビリジオン、キュレム</td><td>なし</td></tr>
 <tr><td>B2・W2共通</td><td>レジロック、レジアイス、レジスチル、エムリット、アグノム、ヒードラン、レジギガス、クレセリア、ウルガモス、テラキオン、ビリジオン</td><td>ユクシー・コバルオン（NPCによる不規則な消費）<br>キュレム（時間経過による消費）</td></tr>
@@ -592,4 +592,23 @@ if($('period').value==='one'){$('until').value=$('date').value;$('yearEnd').valu
 })
 $('until').value='';$('yearEnd').value='';estimate()
 
+</script><script>
+if(location.hash==='#from-id'){
+  try{
+    const key='bw-id-index'
+    const profile=JSON.parse(sessionStorage.getItem(key))
+    if(profile){
+      document.getElementById('profiles').value=''
+      for(const k of ['romLang','game','mac','timers','vc','vf','gx','tid','sid']){
+        document.getElementById(k).value=profile[k]
+      }
+      const nick=document.getElementById('nick')
+      if(nick)nick.value=''
+      document.getElementById('status').textContent='ID調整の結果を読み込みました（未保存）'
+      document.getElementById('timers').dispatchEvent(new Event('input',{bubbles:true}))
+      sessionStorage.removeItem(key)
+      history.replaceState(null,'',location.pathname+location.search)
+    }
+  }catch{}
+}
 </script></html>
