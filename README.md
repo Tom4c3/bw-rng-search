@@ -2,6 +2,17 @@
 
 [検索画面を開く](https://tom4c3.github.io/bw-rng-search/)
 
+[BW2 御三家乱数サーチを開く](https://tom4c3.github.io/bw-rng-search/starter.html)
+
+ベルから受け取る色違いのツタージャ・ポカブ・ミジュマルを検索できます。固定乱数サーチで保存したBW2の設定を同じブラウザから読み込めます。御三家ページで変更した値は保存済みの設定に書き込みません。
+
+- DS・DS Lite、起動時のキー入力なし、おもいでリンク未使用、CギアOFFを想定しています。表示時刻はSeed生成の1秒前です。
+- 消費にはNPCによる変動も含まれます。初期Seedを押すと前後6消費の性格・性別・個性を確認できます。計算結果は実機での成功を保証するものではありません。
+- 50件ずつ表示し、5万件で停止します。中止時のCSVと並べ替えの対象は検索済みの候補です。並列処理のため、途中の候補が日時順に揃うとは限りません。
+- 御三家ページはWebAssemblyとWeb Workerを使用します。GitHub PagesまたはローカルHTTPサーバー経由で開いてください。入力した設定の計算はブラウザ内で行います。
+
+## 固定乱数サーチの使い方
+
 ポケモン第5世代（BW・BW2）の固定乱数調整に必要な起動時刻と消費数を検索できるWebアプリです。初代DSとDS Liteに対応しています。
 
 ## 対応ポケモンとNPC対策
@@ -213,3 +224,10 @@ BWでは最初の6個、BW2では最初の2個を飛ばした次の6個を、HP�
 参考　[このアプリの計算処理](./index.html)・[PokéFinderの線形合同法](https://github.com/Admiral-Fish/PokeFinder/blob/master/Core/RNG/LCRNG64.hpp)・[固定シンボルの計算](https://github.com/Admiral-Fish/PokeFinder/blob/master/Core/Gen5/Generators/StaticGenerator5.cpp)
 
 </details>
+
+## 御三家用WASMの再ビルドとテスト
+
+```sh
+npx --yes --package assemblyscript@0.27.31 asc starter.ts --runtime stub --initialMemory 1 -O3 -o starter.wasm
+node test-starter.cjs
+```
