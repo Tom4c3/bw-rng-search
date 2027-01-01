@@ -79,7 +79,8 @@ nav{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid #c8d7df}nav a{p
 <label class="inline"><input type="checkbox" id="listLocked">ビクティニ・レシラム・ゼクロム専用</label><label>シンクロを使うポケモンの性格<select id="listLead"><option value="-1">なし</option></select></label>
 <button type="button" id="listRun">リスト表示</button></div>
 <div class="row"><label class="inline"><input type="checkbox" id="shinyOnly">色違いのみ</label><button type="button" id="listCsv" disabled>リストをCSV保存</button><span role="status" id="listMsg"></span></div>
-<div class="scroll" id="listView" hidden><table><thead><tr id="listHeader"><th>消費</th><th>色</th><th>捕獲時の性格</th><th>シンクロ可</th><th>シンクロなしの性格</th><th>PID</th><th>H-A-B-C-D-S</th><th>初期Seed</th><th>ROM</th></tr></thead><tbody id="seedRows"></tbody></table></div>
+<p>性格値（PID）は色違いの判定に使う8桁の16進数です。ポケモンの性格とは別に決まります。</p>
+<div class="scroll" id="listView" hidden><table><thead><tr id="listHeader"><th>消費</th><th>色</th><th>捕獲時の性格</th><th>シンクロ可</th><th>シンクロなしの性格</th><th>性格値</th><th>H-A-B-C-D-S</th><th>初期Seed</th><th>ROM</th></tr></thead><tbody id="seedRows"></tbody></table></div>
 </details><h2>検索条件</h2><div class="row"><label>日付の指定<select id="period"><option value="one">1日</option><option value="range">期間指定</option><option value="annual">毎年同じ月日</option><option value="many">複数の日付</option></select></label><label><span id="dateLabel">ソフト選択日</span><input required type="date" id="date" min="2000-01-01" max="2099-12-31" value="2026-12-24"></label><label id="endWrap" hidden>終了日<input type="date" id="until" min="2000-01-01" max="2099-12-31"></label>
 <label id="yearWrap" hidden>終了年<input id="yearEnd" type="number" min="2000" max="2099"></label>
 <label id="many" hidden>追加の日付（カンマ区切り）<input id="extras" placeholder="2026-12-25, 2026-12-31"></label><span id="periodInfo"></span></div>
@@ -104,7 +105,7 @@ nav{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid #c8d7df}nav a{p
 <p>Cギアを起動せず、おもいでリンクとひかるおまもりを使っていない場合の結果です。周りのトレーナーなどが動くと、必要なペラップの回数が変わることがあります。</p></fieldset>
 <div class="row"><button id="go">検索する</button><button id="stop" type="button" disabled>中止</button><span id="status" role="status"></span></div><div class="bar"><div id="progress" style="width:0"></div></div></section></form>
 <section><div class="row"><h2 id="count">検索結果　0件</h2><select id="order" aria-label="並び順"><option>消費が少ない順</option><option>個体値の合計が高い順</option><option>時刻順</option></select><button id="csv" disabled>CSV保存</button></div>
-<div class="scroll"><table id="rowsTable"><thead><tr><th>選択日</th><th>ソフト選択</th><th>Timer0</th><th>消費</th><th>色</th><th>捕獲時の性格</th><th>H-A-B-C-D-S</th><th>合計</th><th>初期Seed</th><th>PID</th><th>キー入力</th><th>シンクロ可</th><th>シンクロなしの性格</th><th>ROM</th></tr></thead><tbody id="rows"></tbody></table></div><p id="note">「ソフト選択」の時刻にDSのメニューでソフトを選んでください。初期Seedが決まるのはその1秒後です。</p><p>「シンクロ可」の○は、先頭に特性「シンクロ」のポケモンを置くと、そのポケモンと同じ性格になることを示します。初期Seedを押すと、消費回数を前後10回ずつ確認できます。</p></section>
+<div class="scroll"><table id="rowsTable"><thead><tr><th>選択日</th><th>ソフト選択</th><th>Timer0</th><th>消費</th><th>色</th><th>捕獲時の性格</th><th>H-A-B-C-D-S</th><th>合計</th><th>初期Seed</th><th>性格値</th><th>キー入力</th><th>シンクロ可</th><th>シンクロなしの性格</th><th>ROM</th></tr></thead><tbody id="rows"></tbody></table></div><p id="note">「ソフト選択」の時刻にDSのメニューでソフトを選んでください。初期Seedが決まるのはその1秒後です。</p><p>「シンクロ可」の○は、先頭に特性「シンクロ」のポケモンを置くと、そのポケモンと同じ性格になることを示します。初期Seedを押すと、消費回数を前後10回ずつ確認できます。</p></section>
 <script id="engine" type="text/plain">
 const buf=new Uint8Array(52), view=new DataView(buf.buffer)
 let bw
@@ -436,7 +437,7 @@ if(!$('yearEnd').value)$('yearEnd').value=Math.min(2099,+$('date').value.slice(0
 }
 function estimate(){
 let color=$('color').value
-const colorTip=color==='locked'?'この3匹は必ず通常色で出現します。専用の計算方法で性格値（PID）を求めます。':color==='normal'?'通常色で捕まえられる時刻と消費数を表示します。':color==='any'?'通常色と色違いの両方を探します。':'ビクティニ・レシラム・ゼクロムの色違いは出ません。'
+const colorTip=color==='locked'?'この3匹は必ず通常色で出現します。専用の計算方法で性格値を求めます。':color==='normal'?'通常色で捕まえられる時刻と消費数を表示します。':color==='any'?'通常色と色違いの両方を探します。':'ビクティニ・レシラム・ゼクロムの色違いは出ません。'
 const specialTip=color==='locked'?'':color==='normal'||color==='any'?' ビクティニ・レシラム・ゼクロムには専用の項目を選んでください。':' この3匹の性格や個体値を厳選するには「ビクティニ・レシラム・ゼクロム専用」を選んでください。'
 $('colorHelp').textContent=colorTip+specialTip+(['normal','any','locked'].includes(color)?' 検索結果は最大10万件です。時刻や個体値を絞ってください。':'')
 periodUI()

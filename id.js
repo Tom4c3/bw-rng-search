@@ -105,10 +105,10 @@ $('search').onsubmit=async e=>{
     !q.list.length||!q.list.every(v=>/^[0-9A-F]{1,4}$/.test(v))){
     info.textContent='MACアドレスと本体パラメータを16進数で確認してください。';return
   }
-  if(q.tid<0&&q.sid<0&&q.pidXor<0){info.textContent='表ID、裏ID、PIDのいずれかを入力してください。';return}
+  if(q.tid<0&&q.sid<0&&q.pidXor<0){info.textContent='表ID、裏ID、性格値のいずれかを入力してください。';return}
   if(q.tid>65535||q.sid>65535){info.textContent='表ID・裏IDは0〜65535の範囲です。';return}
   if(q.tid>=0&&q.sid>=0&&q.pidXor>=0&&((q.tid^q.sid^q.pidXor)>=8||(q.bit>=0&&((q.tid^q.sid)&1)!==q.bit))){
-    info.textContent='この表IDと裏IDでは指定したPIDが色違いになりません。';return
+    info.textContent='この表ID・裏IDと指定した性格値の組み合わせでは、色違いになりません。';return
   }
   if($('last').value==='2099-12-31'&&q.to===1439&&q.hi===59){info.textContent='2099年末の最終秒は対象外です。終了時分か起動秒を変更してください。';return}
   if(q.to<q.from||q.jobs<=0||q.hi<q.lo||q.max<q.min){info.textContent='範囲の上限は下限以上にしてください。';return}

@@ -79,7 +79,7 @@ function stats(r){
   }).join('-')
 }
 let results=[],page=0,active,workers=[],run=0
-const headers=['ソフト選択日時','消費','性格','性別','H-A-B-C-D-S','合計','初期Seed','Timer0','PID','Lv.5 実数値','個性','御三家','ROM']
+const headers=['ソフト選択日時','消費','性格','性別','H-A-B-C-D-S','合計','初期Seed','Timer0','性格値（PID）','Lv.5 実数値','個性','御三家','ROM']
 const line=r=>[new Date(r.time).toISOString().slice(0,19).replace('T',' '),r.j,names[r.n],r.sex===1?'♀':'♂',r.v.join('-'),r.sum,r.seed,r.timer,r.pid,stats(r),trait(r.v,r.pid),$('species').options[active.species].text,active.game]
 for(const h of headers){const th=document.createElement('th');th.textContent=h;$('head').append(th)}
 function detail(r){

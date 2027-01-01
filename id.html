@@ -19,12 +19,12 @@ input,select{max-width:100%;min-width:0}label{max-width:100%}select{font:inherit
 <label>MACアドレス<input required id="mac" maxlength="17" placeholder="XX:XX:XX:XX:XX:XX"></label></div>
 <p>Timer0はカンマ区切りで複数指定できます。現在の表ID・裏IDは読み込みません。</p></section>
 <section><h2><span>02</span>希望するID</h2>
-<p>表ID・裏ID・PIDのうち、1つ以上を指定してください。空欄は指定なしです。</p>
+<p>表ID・裏ID・性格値（PID）のうち、1つ以上を指定してください。空欄は指定なしです。</p>
 <div class="row"><label>表ID（10進）<input id="tid" inputmode="numeric" size="7" maxlength="5" pattern="[0-9]{1,5}" placeholder="0〜65535"></label>
 <label>裏ID（10進）<input id="sid" inputmode="numeric" size="7" maxlength="5" pattern="[0-9]{1,5}" placeholder="0〜65535"></label>
-<label>色違いにするPID（16進）<input id="pid" size="12" maxlength="8" pattern="[0-9A-Fa-f]{8}" placeholder="8桁"></label>
-<label>PIDの種類<select id="kind"><option>御三家・通常の判定</option><option>固定・野生の補正あり</option></select></label></div>
-<p>固定・野生では最終PIDを入力してください。色違いにならないポケモンには使えません。</p>
+<label>色違いにしたい性格値（16進数）<input id="pid" size="12" maxlength="8" pattern="[0-9A-Fa-f]{8}" placeholder="8桁"></label>
+<label>性格値の種類<select id="kind"><option>御三家・通常の判定</option><option>固定・野生の補正あり</option></select></label></div>
+<p>固定・野生では補正後の性格値を入力してください。色違いにならないポケモンには使えません。</p>
 <div class="row"><label>「いいえ」最少回数<input id="min" type="number" required min="0" max="99" value="0"></label>
 <label>最多回数<input id="max" type="number" required min="0" max="99" value="10"></label></div>
 <p>主人公の名前確認で指定回数だけ「いいえ」を選び、次に「はい」を選びます。0回なら最初に「はい」です。</p></section>
